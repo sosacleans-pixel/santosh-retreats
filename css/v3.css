@@ -424,3 +424,7 @@ img.avatar{object-fit:cover;padding:0}
   .sa-place{left:1.15rem;bottom:.62rem;font-size:.84rem;max-width:52%}
   .sa-credit{right:1rem;bottom:.62rem;max-width:44%;font-size:.62rem}
 }
+
+/* Preview: included list hidden until 2027 inclusions are set, so the section uses one column. */
+.incl-grid:has(.incl-list[hidden]){grid-template-columns:1fr}
+.incl-grid:has(.incl-list[hidden]) .sec-head{max-width:44rem}
