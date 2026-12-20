@@ -468,3 +468,6 @@ img.avatar{object-fit:cover;padding:0}
 .gal-grid figcaption{position:absolute;left:.55rem;right:.55rem;bottom:.5rem;z-index:2;margin:0;padding:.18rem .4rem;border-radius:4px;background:rgba(29,29,23,.5);font-size:.68rem;line-height:1.35;color:rgba(255,255,255,.94)}
 .gal-grid figcaption a{color:inherit}
 @media (max-width:979px){.hero-credit{right:.7rem;bottom:.55rem;font-size:.62rem;max-width:78vw}}
+/* Request form status message (send errors) */
+.req-status{margin:.2rem 0 0;font-size:.88rem;line-height:1.35}
+.req-status a{text-decoration:underline}

@@ -1,0 +1,55 @@
+/* Request info form: sends to the Supabase Edge Function santosh-site-contact,
+   which emails Santosh Retreats through Resend (same pattern as coachsalimheyaime.com). */
+(function () {
+  'use strict';
+  var form = document.getElementById('request-info');
+  if (!form || !window.fetch) return;
+
+  var t0 = Date.now();
+  var btn = form.querySelector('button[type="submit"]');
+  var btnText = btn ? btn.textContent : '';
+  var status = document.getElementById('req-status');
+  var sending = false;
+  var FALLBACK = 'Sorry, your request did not go through. Please try again, or email hello.santoshretreats@gmail.com.';
+
+  function show(msg) {
+    if (!status) return;
+    status.textContent = msg || '';
+    status.hidden = !msg;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sending) return;
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    show('');
+
+    var fd = new FormData(form);
+    var payload = {
+      name: String(fd.get('name') || '').trim(),
+      email: String(fd.get('email') || '').trim(),
+      retreat: String(fd.get('retreat') || '').trim(),
+      message: String(fd.get('message') || '').trim(),
+      _honey: String(fd.get('_honey') || ''),
+      elapsed_ms: Date.now() - t0
+    };
+
+    sending = true;
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.ok === true; });
+    }).then(function (ok) {
+      if (ok) { window.location.href = '/thanks.html'; return; }
+      throw new Error('send failed');
+    }).catch(function () {
+      sending = false;
+      if (btn) { btn.disabled = false; btn.textContent = btnText; }
+      show(FALLBACK);
+    });
+  });
+})();
