@@ -499,3 +499,28 @@ img.avatar{object-fit:cover;padding:0}
 .hero-panel .hero-dates{display:flex;flex-direction:column;gap:.15rem;margin:-.5rem 0 1.2rem;font-weight:600;font-size:.92rem;line-height:1.35;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.35)}
 .hero-dates span{display:block;white-space:nowrap}
 @media (max-width:979px){.hero-panel .hero-dates{font-size:clamp(.66rem,3.3vw,.92rem)}}
+
+/* v3.12 preview: tighter About to Who it's for and Who it's for to Included seams (same rhythm as the Included to Our retreats seam) */
+#about{padding-bottom:clamp(1.75rem,3vw,2.75rem)}
+#who{padding-top:clamp(1.75rem,3vw,2.75rem);padding-bottom:clamp(1.75rem,3vw,2.75rem)}
+#included{padding-top:clamp(1.75rem,3vw,2.75rem)}
+
+/* v3.12 preview: balance the Included section on desktop while the inclusions list is hidden, using the same two-column heading row as Our retreats (heading left, text and button right) */
+@media (min-width:980px){
+  .incl-grid:has(.incl-list[hidden]) .sec-head{max-width:none;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(2rem,4vw,4rem);align-items:end}
+  .incl-grid:has(.incl-list[hidden]) .sec-head>.kicker{grid-column:1;grid-row:1}
+  .incl-grid:has(.incl-list[hidden]) .sec-head>h2{grid-column:1;grid-row:2;margin-bottom:0}
+  .incl-grid:has(.incl-list[hidden]) .sec-head>p:not(.kicker){grid-column:2;grid-row:2;align-self:start;margin:0 0 1.4rem}
+  .incl-grid:has(.incl-list[hidden]) .sec-head>.btn{grid-column:2;grid-row:3;justify-self:start}
+}
+
+/* v3.12 preview: compact olive Request info panel on the FAQ page (desktop) */
+@media (min-width:900px){.faq-cta.cta{padding-top:4.5rem;padding-bottom:4.5rem}}
+
+/* v3.12 preview: keep anchor jumps clear of the fixed header and sticky subnav so the small section label stays visible (Who it's for and Included lost their top padding above) */
+#who,#included{scroll-margin-top:7rem}
+/* v3.12 preview: on phones, keep anchor jumps clear of the fixed header and sticky subnav so the small section label stays visible */
+@media (max-width:820px){
+  #about,#who,#included,#retreats{scroll-margin-top:7rem}
+  #request-info{scroll-margin-top:7.5rem}
+}

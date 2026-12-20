@@ -15,6 +15,18 @@
     $$('a', list).forEach(function (a) {
       a.addEventListener('click', function () { tog.setAttribute('aria-expanded', 'false'); list.classList.remove('open'); });
     });
+    /* close the open mobile menu with Escape or a tap outside it */
+    var closeMenu = function (refocus) {
+      if (tog.getAttribute('aria-expanded') !== 'true') return;
+      tog.setAttribute('aria-expanded', 'false'); list.classList.remove('open');
+      if (refocus) tog.focus();
+    };
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Esc') closeMenu(true); });
+    document.addEventListener('click', function (e) {
+      if (tog.getAttribute('aria-expanded') !== 'true') return;
+      if (list.contains(e.target) || tog.contains(e.target)) return;
+      closeMenu(false);
+    });
   }
 
   /* nav: switch to the solid cream bar once the page leaves the top (legibility over the hero photo) */
