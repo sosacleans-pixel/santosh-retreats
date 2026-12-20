@@ -432,6 +432,8 @@ img.avatar{object-fit:cover;padding:0}
 /* Preview: included list hidden until 2027 inclusions are set, so the section uses one column. */
 .incl-grid:has(.incl-list[hidden]){grid-template-columns:1fr}
 .incl-grid:has(.incl-list[hidden]) .sec-head{max-width:44rem}
+/* The heading block is the last visible item while the list is hidden, so its 3rem bottom margin only added empty space before Our retreats. */
+.incl-grid:has(.incl-list[hidden]) .sec-head{margin-bottom:0}
 
 /* hero: Utah slides (object-position keeps the landmark in frame on wide and tall screens) */
 .hero-window .hero-img.hero-watchman{object-position:50% 55%}
