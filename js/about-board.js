@@ -22,7 +22,7 @@
       position: '40% 60%',
       alt: "Two palm trees lean over golden sand and turquoise Caribbean water on a sunny day at Cabarete, on the Dominican Republic's north coast.",
       place: 'Dominican Republic',
-      credit: 'Photo: <a href="https://www.pexels.com/photo/palm-trees-at-the-beach-12510121/" target="_blank" rel="noopener">Joshua Carter</a> / Pexels'
+      credit: 'Photo: <a href="https://www.pexels.com/photo/palm-trees-at-the-beach-12510121/" target="_blank" rel="noopener noreferrer">Joshua Carter</a> / Pexels'
     },
     {
       key: 'zion',
@@ -32,7 +32,7 @@
       position: '50% 45%',
       alt: 'The Watchman rises over the Virgin River at sunset in Zion National Park, Utah.',
       place: 'Zion, Utah',
-      credit: 'Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Watchman,_Zion_National_Park_-_Flickr_-_Joe_Parks.jpg" target="_blank" rel="noopener">Joe Parks</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener license">CC BY 2.0</a> (cropped)'
+      credit: 'Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Watchman,_Zion_National_Park_-_Flickr_-_Joe_Parks.jpg" target="_blank" rel="noopener noreferrer">Joe Parks</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer license">CC BY 2.0</a> (cropped)'
     },
     {
       key: 'bryce',
@@ -42,7 +42,7 @@
       position: '50% 45%',
       alt: 'Orange hoodoos fill the amphitheater below Inspiration Point at Bryce Canyon National Park, Utah.',
       place: 'Bryce, Utah',
-      credit: 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bryce_Canyon_View_of_the_Hoodoos_from_Inspiration.jpg" target="_blank" rel="noopener">Pierre Andr\u00e9 Leclercq</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>'
+      credit: 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bryce_Canyon_View_of_the_Hoodoos_from_Inspiration.jpg" target="_blank" rel="noopener noreferrer">Pierre Andr\u00e9 Leclercq</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer license">CC BY-SA 4.0</a>'
     }
   ];
 
