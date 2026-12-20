@@ -494,3 +494,8 @@ img.avatar{object-fit:cover;padding:0}
 .nav a.brand svg,.legal-nav a.brand svg{width:42px;height:42px;flex:none}
 .nav a.brand:hover{text-decoration:none}
 @media (max-width:480px){.nav a.brand,.legal-nav a.brand{font-size:1.55rem}.nav a.brand svg,.legal-nav a.brand svg{width:38px;height:38px}}
+
+/* v3.11 preview: 2027 retreat dates line under the hero tagline */
+.hero-panel .hero-dates{display:flex;flex-direction:column;gap:.15rem;margin:-.5rem 0 1.2rem;font-weight:600;font-size:.92rem;line-height:1.35;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.35)}
+.hero-dates span{display:block;white-space:nowrap}
+@media (max-width:979px){.hero-panel .hero-dates{font-size:clamp(.66rem,3.3vw,.92rem)}}
