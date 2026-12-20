@@ -1,9 +1,10 @@
 /* Santosh: manual hero slideshow, two of each retreat in a row (Cabarete surfer, Salim Heyaime sunset,
    Zion Watchman, Bryce Inspiration Point, Cabarete palms, Cabarete kitesurf, Zion Virgin River,
    Bryce hoodoos on the Peek-A-Boo trail).
-   No autoplay, no crossfade, no motion: the photo changes only when a visitor
-   presses an arrow, a dot, or the Left/Right keys while the controls have focus.
-   Slides 2 and 3 load only when first requested, so first paint is unchanged. */
+   Auto-advances every 7 seconds (no crossfade). Autoplay pauses on hover or focus,
+   while the tab is hidden, and never runs with prefers-reduced-motion: reduce.
+   Arrows, dots and the Left/Right keys restart the 7 second timer.
+   Each next slide is preloaded about 2 seconds before it shows, so no blank slide appears. */
 (function () {
   'use strict';
   var root = document.querySelector('.hero-window');
@@ -67,11 +68,49 @@
     if (credit && credits[i]) credit.innerHTML = credits[i];
     cur = i;
   }
-  prev.addEventListener('click', function () { show(cur - 1); });
-  next.addEventListener('click', function () { show(cur + 1); });
+  var DELAY = 7000, PRELOAD = 2000;
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var timer = null, preTimer = null, hovered = false, focused = false;
+  var touch = false;
+  var hero = root.closest('.hero') || root.parentNode;
+  function canPlay() { return !(reduce && reduce.matches) && !document.hidden && !hovered && !focused; }
+  function stop() { clearTimeout(timer); clearTimeout(preTimer); timer = preTimer = null; }
+  function advance() {
+    var n = (cur + 1) % slides.length, img = slides[n].querySelector('img');
+    fill(slides[n]);
+    if (img && !img.complete) {
+      var go = function () { img.removeEventListener('load', go); img.removeEventListener('error', go); if (canPlay()) { show(n); start(); } };
+      img.addEventListener('load', go); img.addEventListener('error', go);
+      return;
+    }
+    show(n); start();
+  }
+  function start() {
+    stop();
+    if (!canPlay()) return;
+    preTimer = setTimeout(function () { fill(slides[(cur + 1) % slides.length]); }, DELAY - PRELOAD);
+    timer = setTimeout(advance, DELAY);
+  }
+  function user(i) { show(i); start(); }
+  dotEls.forEach(function (d, k) { d.addEventListener('click', start); });
+  prev.addEventListener('click', function () { user(cur - 1); });
+  next.addEventListener('click', function () { user(cur + 1); });
   nav.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); user(cur - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); user(cur + 1); }
   });
+  [root, nav].forEach(function (el) {
+    el.addEventListener('touchstart', function () { touch = true; hovered = false; }, { passive: true });
+    el.addEventListener('mouseenter', function (e) { if (touch || (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents)) return; hovered = true; stop(); });
+    el.addEventListener('mouseleave', function () { hovered = false; start(); });
+  });
+  hero.addEventListener('focusin', function (e) {
+    var kb = true; try { kb = e.target.matches(':focus-visible'); } catch (x) {}
+    if (kb) { focused = true; stop(); }
+  });
+  hero.addEventListener('focusout', function (e) { if (!hero.contains(e.relatedTarget)) { focused = false; start(); } });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+  if (reduce && reduce.addEventListener) reduce.addEventListener('change', function () { if (reduce.matches) stop(); else start(); });
   show(0);
+  start();
 })();
