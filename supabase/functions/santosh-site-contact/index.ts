@@ -3,16 +3,13 @@
 // from the already-verified sender domain coachsalimheyaime.com to the Santosh Retreats inbox.
 // Same pattern as coach-site-contact (coachsalimheyaime.com), but email-only: nothing is stored in a table.
 // Secrets used: RESEND_API_KEY.
-// Deploy with verify_jwt = false (public form endpoint). NOT DEPLOYED: preview only.
+// Deploy with verify_jwt = false (public form endpoint). 
 
 const TO = "hello.santoshretreats@gmail.com"; // public business address already shown on the site
 const FROM = "Santosh Retreats website <no-reply@coachsalimheyaime.com>";
 const ALLOWED = [
   "https://santoshretreats.com",
   "https://www.santoshretreats.com",
-  "https://sosacleans-pixel.github.io",
-  "http://localhost:8080",
-  "http://127.0.0.1:8080",
 ];
 const allowed = (o: string | null) => !o || ALLOWED.includes(o);
 
