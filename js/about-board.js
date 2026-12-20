@@ -1,8 +1,7 @@
 /* Santosh: about-section photo board. One full photo at a time, no tiles or strips.
    Photos change with a smooth crossfade (about 1.2s) while each photo drifts in a
-   slow, subtle zoom (1.00 to 1.06, slight pan). One photo per listed retreat, in
-   site order (DR first). Colombia is confirmed, so its live Santa Rosa de Cabal
-   photo is included. The credit line always matches the photo that is visible.
+   slow, subtle zoom (1.00 to 1.06, slight pan). Only the two 2027 retreats:
+   Cabarete, then Zion and Bryce. The credit line always matches the photo that is visible.
    Pauses when off-screen or when the tab is hidden. prefers-reduced-motion gets a
    plain fade with no zoom. Mobile loads smaller images. */
 (function () {
@@ -26,16 +25,6 @@
       credit: 'Photo: <a href="https://www.pexels.com/photo/palm-trees-at-the-beach-12510121/" target="_blank" rel="noopener">Joshua Carter</a> / Pexels'
     },
     {
-      key: 'colombia',
-      wide: 'img/colombia-santa-rosa-falls-1200.webp',
-      narrow: 'img/colombia-santa-rosa-falls-800.webp',
-      fallback: 'img/colombia-santa-rosa-falls-1200.jpg',
-      position: '50% 35%',
-      alt: "Waterfalls tumble down a green Andes mountainside at Santa Rosa de Cabal, in Colombia's coffee region.",
-      place: 'Colombian Andes',
-      credit: 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Termales_de_Santa_Rosa_de_Cabal.jpg" target="_blank" rel="noopener">Juan Sebastian Aparicio</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a> (cropped)'
-    },
-    {
       key: 'zion',
       wide: 'img/zion-watchman-1600.webp',
       narrow: 'img/zion-watchman-800.webp',
@@ -46,34 +35,14 @@
       credit: 'Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Watchman,_Zion_National_Park_-_Flickr_-_Joe_Parks.jpg" target="_blank" rel="noopener">Joe Parks</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener license">CC BY 2.0</a> (cropped)'
     },
     {
-      key: 'wasatch',
-      wide: 'img/wasatch-lake-mary-1600.webp',
-      narrow: 'img/wasatch-lake-mary-800.webp',
-      fallback: 'img/wasatch-lake-mary-1600.jpg',
-      position: '50% 50%',
-      alt: 'A hiker stands on a rock beside Lake Mary in the Wasatch Mountains near Brighton, Utah.',
-      place: 'Wasatch, Utah',
-      credit: 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Lake_Mary,_Brighton,_UT.jpg" target="_blank" rel="noopener">cricketsblog</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener license">CC BY 2.0</a> (cropped)'
-    },
-    {
-      key: 'moab',
-      wide: 'img/moab-mesa-arch-1600.webp',
-      narrow: 'img/moab-mesa-arch-800.webp',
-      fallback: 'img/moab-mesa-arch-1600.jpg',
-      position: '50% 55%',
-      alt: 'The view through Mesa Arch looks out over red-rock canyons in Canyonlands National Park, near Moab, Utah.',
-      place: 'Moab, Utah',
-      credit: 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Mesa_Arch._Canyonlands_National_Park,_Utah_(14702389212).jpg" target="_blank" rel="noopener">Paxson Woelber</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener license">CC BY 2.0</a> (cropped)'
-    },
-    {
-      key: 'chatcolet',
-      wide: 'img/chatcolet-bridge-1600.webp',
-      narrow: 'img/chatcolet-bridge-800.webp',
-      fallback: 'img/chatcolet-bridge-1600.jpg',
-      position: '50% 50%',
-      alt: 'The Chatcolet Bridge trestle and swing span cross Lake Coeur d\'Alene on the Trail of the Coeur d\'Alenes in North Idaho.',
-      place: 'Chatcolet, Idaho',
-      credit: 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bike_trail_using_former_railway_trestle_and_swing_bridge_over_Lake_Coeur_d%27Alene.jpg" target="_blank" rel="noopener">Nikky from Seattle</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener license">CC BY 2.0</a> (cropped)'
+      key: 'bryce',
+      wide: 'img/hero-utah-bryce-inspiration-1400.webp',
+      narrow: 'img/hero-utah-bryce-inspiration-800.webp',
+      fallback: 'img/hero-utah-bryce-inspiration-1400.jpg',
+      position: '50% 45%',
+      alt: 'Orange hoodoos fill the amphitheater below Inspiration Point at Bryce Canyon National Park, Utah.',
+      place: 'Bryce, Utah',
+      credit: 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bryce_Canyon_View_of_the_Hoodoos_from_Inspiration.jpg" target="_blank" rel="noopener">Pierre Andr\u00e9 Leclercq</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>'
     }
   ];
 

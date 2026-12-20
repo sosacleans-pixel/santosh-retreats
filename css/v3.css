@@ -60,6 +60,10 @@ sup a{text-decoration:none;font-size:.7em;padding:0 2px}
 .hero-pin{position:relative;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:flex-end}
 .hero-window{position:absolute;inset:0;overflow:hidden}
 .hero-img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hero-img.hero-surfer{object-position:4% 72%}
+.hero-img.hero-palms{object-position:50% 48%}
+.hero-img.hero-kites{object-position:50% 55%}
+@media (max-width:979px){.hero-img.hero-surfer{object-position:50% 70%}}
 .hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,0) 30%,rgba(0,0,0,.2) 52%,rgba(0,0,0,.55))}
 /* hero: manual slideshow (arrows and dots only, no autoplay, no transitions) */
 .hero-alt{display:none}
@@ -428,3 +432,39 @@ img.avatar{object-fit:cover;padding:0}
 /* Preview: included list hidden until 2027 inclusions are set, so the section uses one column. */
 .incl-grid:has(.incl-list[hidden]){grid-template-columns:1fr}
 .incl-grid:has(.incl-list[hidden]) .sec-head{max-width:44rem}
+
+/* hero: Utah slides (object-position keeps the landmark in frame on wide and tall screens) */
+.hero-window .hero-img.hero-watchman{object-position:50% 55%}
+.hero-window .hero-img.hero-bryce-insp{object-position:50% 55%}
+.hero-window .hero-img.hero-virgin{object-position:50% 50%}
+.hero-window .hero-img.hero-bryce-peekaboo{object-position:50% 55%}
+@media (max-width:979px){
+  .hero-window .hero-img.hero-watchman{object-position:22% 50%}
+  .hero-window .hero-img.hero-bryce-insp{object-position:45% 55%}
+  .hero-window .hero-img.hero-virgin{object-position:55% 50%}
+}
+/* hero dots: 8 photos, keep tap targets but tighten spacing on phones */
+@media (max-width:480px){.hero-slides{gap:.35rem;padding:.3rem .4rem}.hs-dots{gap:.3rem}.hs-arrow{width:2.2rem;height:2.2rem}}
+
+/* gallery: photos per retreat, near the bottom */
+.gallery{padding:clamp(4rem,8vw,7rem) 0;background:var(--paper)}
+.gallery .sec-head{margin-bottom:2.4rem}
+.gal-group+.gal-group{margin-top:3rem}
+.gal-group h3{font-size:clamp(1.4rem,2.4vw,1.9rem);margin:0 0 1.2rem}
+.gal-grid{list-style:none;margin:0;padding:0;display:grid;gap:1.5rem 1.2rem;grid-template-columns:1fr}
+@media (min-width:600px){.gal-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:900px){.gal-grid{grid-template-columns:repeat(4,1fr)}}
+.gal-grid figure{margin:0;display:flex;flex-direction:column;gap:.5rem}
+.gal-grid picture{display:block;border-radius:var(--r);overflow:hidden;background:var(--clay)}
+.gal-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 50%}
+.gal-grid img.gal-portrait{object-position:50% 45%}
+.gal-grid img.gal-tall{object-position:50% 40%}
+.gal-grid figcaption{font-size:.74rem;line-height:1.4;color:var(--muted)}
+.gal-grid figcaption a{color:inherit}
+
+.hero-credit{position:absolute;right:1rem;bottom:.7rem;z-index:4;margin:0;max-width:min(22rem,70vw);padding:.2rem .45rem;border-radius:4px;background:rgba(29,29,23,.45);font-size:.68rem;line-height:1.35;color:rgba(255,255,255,.92);text-align:right}
+.hero-credit a{color:inherit}
+.gal-grid figure{position:relative}
+.gal-grid figcaption{position:absolute;left:.55rem;right:.55rem;bottom:.5rem;z-index:2;margin:0;padding:.18rem .4rem;border-radius:4px;background:rgba(29,29,23,.5);font-size:.68rem;line-height:1.35;color:rgba(255,255,255,.94)}
+.gal-grid figcaption a{color:inherit}
+@media (max-width:979px){.hero-credit{right:.7rem;bottom:.55rem;font-size:.62rem;max-width:78vw}}
