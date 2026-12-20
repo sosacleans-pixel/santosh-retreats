@@ -50,7 +50,7 @@
     var spy = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) spyLinks.forEach(function (l) { l.classList.toggle('is-current', l.getAttribute('href') === '#' + e.target.id); }); });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    spyLinks.forEach(function (l) { var t = $(l.getAttribute('href')); if (t) spy.observe(t); });
+    spyLinks.forEach(function (l) { var h = l.getAttribute('href'); var t = h.charAt(0) === '#' ? $(h) : null; if (t) spy.observe(t); });
   }
 
   /* water-line texture: drawn once, static (no animation loop) */
