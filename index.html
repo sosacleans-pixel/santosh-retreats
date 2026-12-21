@@ -64,7 +64,7 @@
 <link rel="preload" href="fonts/Bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" type="image/avif" href="img/hero-cabarete-surfer-1400.avif" imagesrcset="img/hero-cabarete-surfer-800.avif 800w, img/hero-cabarete-surfer-1400.avif 1400w" imagesizes="100vw">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="css/v3.css?v=20261221a">
+<link rel="stylesheet" href="css/v3.css?v=20261221b">
 <script>document.documentElement.classList.replace('no-js','js');</script>
 </head>
 <body>
@@ -244,7 +244,7 @@
       <div class="req-row"><label for="rq-name">Name</label><input id="rq-name" name="name" type="text" autocomplete="name" required></div>
       <div class="req-row"><label for="rq-email">Email</label><input id="rq-email" name="email" type="email" autocomplete="email" required></div>
       <div class="req-row"><label for="rq-retreat">Which retreat? <small>(optional)</small></label><select id="rq-retreat" name="retreat"><option value="">Choose one</option><option>Zion &amp; Bryce Run, Hike &amp; Reset</option><option>Cabarete Surf, Yoga &amp; Horses</option><option>Custom / Private Retreat</option><option>Not sure</option></select></div>
-      <div class="req-row"><label for="rq-msg">Message <small>(optional)</small></label><textarea id="rq-msg" name="message" rows="4"></textarea></div>
+      <div class="req-row"><label for="rq-msg">Message <small>(optional)</small></label><textarea id="rq-msg" name="message" rows="4" aria-describedby="rq-health-note"></textarea><p class="req-note" id="rq-health-note">Please don't send health details by email or through the inquiry form.</p></div>
       <button class="btn btn-cream btn-block" type="submit">Send request</button>
       <p class="req-status" id="req-status" role="alert" hidden></p>
       <noscript><p class="req-status">Please email <a href="mailto:hello.santoshretreats@gmail.com?subject=Retreat%20inquiry">hello.santoshretreats@gmail.com</a> to send your request.</p></noscript>
@@ -292,6 +292,7 @@
 <script src="js/request-form.js" defer></script>
 <script src="js/hero-slides.js?v=20261220g" defer></script>
 <script src="js/about-board.js?v=20261220g" defer></script>
+<script src="/js/ga-events.js?v=20261221b" defer></script>
 <script src="/js/external-links.js" defer></script>
 </body>
 </html>

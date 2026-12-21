@@ -566,3 +566,25 @@ h2,h3,.split-big{text-wrap:balance}
 /* Short utility pages (404): keep the footer at the bottom instead of a cream band below it */
 body:has(> .legal-nav){min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 body:has(> .legal-nav) > main{flex:1 0 auto}
+
+/* AI-DLC Bolt 1, U5: health privacy reminder under the Request info message box */
+.req-note{margin:.35rem 0 0;font-size:.8rem;line-height:1.4;opacity:.85}
+
+/* AI-DLC Bolt 1, U4: mobile tap targets at least 44 px tall (padding only, look unchanged). Desktop untouched. */
+@media (max-width:820px){
+  .nav .brand,.legal-nav .brand{padding-top:3px;padding-bottom:3px}
+  .subnav ul{padding-top:0;padding-bottom:0}
+  .subnav a{display:inline-flex;align-items:center;min-height:44px;padding-top:0;padding-bottom:0}
+  .hero-slides{padding-top:0;padding-bottom:0}
+  .hs-arrow{height:44px}
+  .hs-dot{position:relative;background:transparent;border-color:transparent;height:44px;border-top-width:0;border-bottom-width:0;border-radius:0;margin-top:-15.6px;margin-bottom:-15.6px}
+  .hs-dot::before{content:"";position:absolute;left:50%;top:50%;width:.8rem;height:.8rem;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:50%;box-sizing:border-box}
+  .hs-dot::after{content:"";position:absolute;left:50%;top:50%;width:17px;height:44px;transform:translate(-50%,-50%)}
+  .hs-dot[aria-current="true"]{background:transparent}
+  .hs-dot[aria-current="true"]::before{background:#fff}
+  .legal-nav .btn-sm{padding-top:.65rem;padding-bottom:.65rem}
+  .social a{display:inline-flex;align-items:center;min-height:44px}
+  .footer .btn-sm{min-height:44px}
+  .footer .copy a:not([href^="http"]){display:inline-block;padding-top:14px;padding-bottom:14px}
+  .legal a:not(.btn){display:inline-block;padding-top:11px;padding-bottom:11px}
+}
