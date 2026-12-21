@@ -536,3 +536,33 @@ img.avatar{object-fit:cover;padding:0}
 .custom-mail{margin:0;font-size:.95rem;color:var(--muted)}
 .custom-mail a{color:var(--ink);font-weight:600}
 #custom-retreats{scroll-margin-top:7rem}
+
+/* Aesthetic polish preview 2026-12-21 (branch preview/aesthetic-polish-2026-12-21, not pushed): visual refinements only, no copy changes */
+/* Contrast: cream text on the terracotta tile measured 3.11:1; ink on terracotta is 5.05:1 */
+.bg-terra{color:var(--ink)}
+/* Tiles: titles are one line, so the reserved two-line title height left an empty gap above each description */
+.tile h3{min-height:0;margin-bottom:.5rem}
+.tile{padding:1.7rem 1.8rem 1.8rem}
+@media (max-width:639px){.tile{min-height:0;padding:1.5rem 1.5rem 1.6rem}}
+/* Headings: avoid a single short word on the last line */
+h2,h3,.split-big{text-wrap:balance}
+.sec-head p:not(.kicker),.dest-lede,.split-copy p:not(.kicker){text-wrap:pretty}
+/* Hero tagline on phones: keep "Return to balance." together instead of splitting after "Return to" */
+@media (max-width:520px){.hero-tag em{white-space:nowrap}}
+/* Retreat cards: align the duration line and give the description a steady rhythm */
+.dc-meta{margin:.1rem 0 0;font-size:.95rem;font-weight:600;color:var(--muted)}
+.dc-sub{line-height:1.3}
+/* Gallery: photo credits sit under each photo so long credits do not wrap over the image; the two Cabarete photos fill the row as a matched pair on desktop */
+.gal-grid figure{gap:.6rem}
+.gal-grid figcaption{position:static;padding:0 .15rem;border-radius:0;background:transparent;font-size:.78rem;line-height:1.45;color:var(--muted)}
+@media (min-width:900px){.gal-group+.gal-group .gal-grid{grid-template-columns:repeat(2,1fr)}}
+/* Request form: clearer label spacing, softer field edge, visible keyboard focus */
+#inquire .req-form{border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.09)}
+#inquire .req-row{gap:.3rem}
+#inquire .req-row label{padding-left:.15rem}
+.req-row input,.req-row select,.req-row textarea{border-color:rgba(29,29,23,.10);transition:border-color .25s,box-shadow .25s}
+.req-row input:hover,.req-row select:hover,.req-row textarea:hover{border-color:rgba(29,29,23,.28)}
+.req-row input:focus-visible,.req-row select:focus-visible,.req-row textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-color:var(--sun)}
+/* Short utility pages (404): keep the footer at the bottom instead of a cream band below it */
+body:has(> .legal-nav){min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+body:has(> .legal-nav) > main{flex:1 0 auto}
