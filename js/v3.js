@@ -91,3 +91,15 @@
 document.querySelectorAll('a[data-retreat]').forEach(function (a) {
   a.addEventListener('click', function () { var s = document.getElementById('rq-retreat'); if (s) s.value = a.getAttribute('data-retreat'); });
 });
+
+/* Custom retreats: when "Plan a custom retreat" is clicked, hint the message box to ask for destination, group size and target month (placeholder only; payload unchanged) */
+(function () {
+  var CUSTOM = 'Custom / Private Retreat';
+  var HINT = 'Preferred destination, rough group size, and target month.';
+  var sel = document.getElementById('rq-retreat');
+  var msg = document.getElementById('rq-msg');
+  function sync() { if (!msg || !sel) return; if (sel.value === CUSTOM) msg.setAttribute('placeholder', HINT); else msg.removeAttribute('placeholder'); }
+  document.querySelectorAll('a[data-custom-retreat]').forEach(function (a) { a.addEventListener('click', function () { if (sel) sel.value = CUSTOM; sync(); }); });
+  document.querySelectorAll('a[data-retreat]:not([data-custom-retreat])').forEach(function (a) { a.addEventListener('click', sync); });
+  if (sel) sel.addEventListener('change', sync);
+})();
