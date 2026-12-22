@@ -25,7 +25,7 @@ sup a{text-decoration:none;font-size:.7em;padding:0 2px}
 .ph-inline{padding:0 .3rem;font-size:.66rem}
 .draft-banner{position:relative;z-index:60;background:var(--ink);color:var(--cream);font-size:.75rem;text-align:center;padding:.35rem 1rem}
 /* buttons: Salty-like pills */
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.95rem 1.7rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:1rem;letter-spacing:.01em;overflow:hidden;isolation:isolate;transition:color .35s,transform .35s;border:0}
+.btn{font-family:inherit;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.95rem 1.7rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:1rem;letter-spacing:.01em;overflow:hidden;isolation:isolate;transition:color .35s,transform .35s;border:0}
 .btn::before{content:"";position:absolute;inset:0;border-radius:inherit;transform:translateY(101%);transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1}
 .btn:hover::before,.btn:focus-visible::before{transform:none}
 .btn span{pointer-events:none}
@@ -588,3 +588,12 @@ body:has(> .legal-nav) > main{flex:1 0 auto}
   .footer .copy a:not([href^="http"]){display:inline-block;padding-top:14px;padding-bottom:14px}
   .legal a:not(.btn){display:inline-block;padding-top:11px;padding-bottom:11px}
 }
+
+/* Bolt 2 aesthetics preview */
+/* B2-A2: health reminder keeps its small note size (the .cta p rule was overriding it) and full opacity for contrast */
+#inquire .req-note{font-size:.8rem;opacity:1}
+/* B2-A3: optional markers on form labels at full opacity for contrast */
+#inquire .req-row small{opacity:1}
+/* B2-A4: FAQ CTA title matches the home CTA title size */
+.faq-cta .cta-title{font-size:clamp(2.5rem,6.4vw,5rem)}
+@media (min-width:900px){.faq-cta .cta-title{font-size:clamp(4rem,6.4vw,5.8rem)}}
