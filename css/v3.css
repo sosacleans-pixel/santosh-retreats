@@ -597,3 +597,19 @@ body:has(> .legal-nav) > main{flex:1 0 auto}
 /* B2-A4: FAQ CTA title matches the home CTA title size */
 .faq-cta .cta-title{font-size:clamp(2.5rem,6.4vw,5rem)}
 @media (min-width:900px){.faq-cta .cta-title{font-size:clamp(4rem,6.4vw,5.8rem)}}
+
+/* Hero page preview: bigger Santosh name and logo mark in the top-left brand on the home page (hero) only; other pages unchanged */
+body:has(.hero) .nav a.brand{font-size:2.9rem;gap:.9rem}
+body:has(.hero) .nav a.brand svg{width:72px;height:72px}
+@media (max-width:820px){
+  body:has(.hero) .nav a.brand{font-size:2.35rem;gap:.75rem}
+  body:has(.hero) .nav a.brand svg{width:58px;height:58px}
+  body:has(.hero) .hero-slides{top:7rem}
+  /* keep the open mobile menu below the bigger brand, at the top of the page and after scrolling */
+  body:has(.hero) .nav ul{top:7.3rem}
+  body:has(.hero) .nav.scrolled ul{top:5.4rem}
+}
+@media (max-width:480px){
+  body:has(.hero) .nav a.brand{font-size:2.25rem}
+  body:has(.hero) .nav a.brand svg{width:56px;height:56px}
+}
