@@ -138,9 +138,10 @@ sup a{text-decoration:none;font-size:.7em;padding:0 2px}
 /* Preview 2026-12-23: circle and X removed from the Not included row; empty spacer keeps text aligned with the numbered rows. */
 .incl-not .ic{background:transparent;border:0;visibility:hidden}
 /* Preview 2026-12-23: Not included row smaller and more compact, like an understated note below items 01 to 06. Same horizontal gap and spacer width, so the text stays aligned with the numbered rows. */
-.incl-list li.incl-not{padding:.85rem 0 .95rem}
-.incl-not h3{font-size:.9375rem;margin:0 0 .15rem}
-.incl-not p{font-size:.875rem;line-height:1.45}
+/* Preview 2026-12-23 v2: stepped down further to a compact, understated footnote below item 06. Heading color rgba(20,20,18,.72) is about 6.7:1 on the cream background; body keeps the muted ink. */
+.incl-list li.incl-not{padding:.6rem 0 .65rem}
+.incl-not h3{font-size:.8125rem;margin:0 0 .1rem;font-weight:600;color:rgba(20,20,18,.72)}
+.incl-not p{font-size:.78125rem;line-height:1.4;color:var(--muted)}
 /* journey */
 .journey{position:relative;background:var(--sea);color:var(--paper)}
 .journey-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
