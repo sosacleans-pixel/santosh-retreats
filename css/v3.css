@@ -135,7 +135,8 @@ sup a{text-decoration:none;font-size:.7em;padding:0 2px}
 .incl-list h3{margin:0 0 .2rem}
 .incl-list p{margin:0;color:var(--muted)}
 .ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-weight:800;font-size:.85rem}
-.incl-not .ic{background:transparent;border:2px solid var(--ink)}
+/* Preview 2026-12-23: circle and X removed from the Not included row; empty spacer keeps text aligned with the numbered rows. */
+.incl-not .ic{background:transparent;border:0;visibility:hidden}
 /* journey */
 .journey{position:relative;background:var(--sea);color:var(--paper)}
 .journey-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
