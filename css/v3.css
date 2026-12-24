@@ -709,7 +709,7 @@ body:has(.hero) #request-info,body:has(.hero) .req-form{scroll-margin-top:calc(v
 .custom-tiles-page .tile h2{font-size:1.35rem;margin:0 0 .45em}
 .custom-cta-page{margin-top:1rem}
 
-/* Preview: wider main photo on the two retreat detail pages, desktop only.
+/* Wider main photo on the two retreat detail pages, desktop only.
    The article column stays readable; the photo uses the full content width.
    height:auto lets the 1600x900 photo keep its landscape crop instead of the
    HTML height locking the frame at 900px tall. Mobile is unchanged. */
@@ -719,7 +719,7 @@ body:has(.hero) #request-info,body:has(.hero) .req-form{scroll-margin-top:calc(v
   article.retreat-detail .retreat-hero-img img{height:auto}
 }
 
-/* Subtle shift on the prominent hero and retreat photos.
+/* Subtle shift on the homepage hero photos.
    The image is scaled just enough that a small move does not show the frame edge. */
 .photo-shift{transform:translate3d(var(--photo-shift-x,0px),var(--photo-shift-y,0px),0) scale(1.055);transform-origin:center center;will-change:transform}
 @media (prefers-reduced-motion:reduce){

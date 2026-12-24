@@ -50,7 +50,7 @@
     var view = window.innerHeight || 1;
     var mid = rect.top + rect.height / 2;
     var progress = clamp((view / 2 - mid) / view, -1, 1);
-    return { x: 0, y: progress * maxShift(img) * 0.7 };
+    return { x: 0, y: progress * maxShift() * 0.7 };
   }
 
   function frame() {
@@ -58,7 +58,7 @@
     currentX += (targetX - currentX) * 0.14;
     currentY += (targetY - currentY) * 0.14;
     photos.forEach(function (img) {
-      var max = maxShift(img);
+      var max = maxShift();
       if (!desktopPointer.matches && !tiltActive) {
         var scrolled = scrollShift(img);
         setShift(img, scrolled.x, scrolled.y);
