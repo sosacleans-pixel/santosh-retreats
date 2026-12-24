@@ -28,6 +28,28 @@ function cors(origin: string | null) {
 }
 
 const FAIL = "Sorry, your request did not go through. Please try again, or email hello.santoshretreats@gmail.com.";
+const RATE = "Please wait a few minutes before sending another request, or email hello.santoshretreats@gmail.com.";
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_IP = 5;
+const MAX_PER_EMAIL = 3;
+const hits = new Map<string, number[]>();
+
+function clientIp(req: Request) {
+  const forwarded = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
+  return forwarded || req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || "unknown";
+}
+
+function tooMany(key: string, max: number) {
+  const now = Date.now();
+  const recent = (hits.get(key) || []).filter((t) => now - t < WINDOW_MS);
+  if (recent.length >= max) {
+    hits.set(key, recent);
+    return true;
+  }
+  recent.push(now);
+  hits.set(key, recent);
+  return false;
+}
 
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin");
@@ -37,6 +59,8 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
   if (req.method !== "POST") return reply(405, { ok: false, error: "Method not allowed" });
   if (!allowed(origin)) return reply(403, { ok: false, error: "Origin not allowed" });
+  // Contact and notify traffic share this public handler. Limit bursts without storing form contents.
+  if (tooMany(`ip:${clientIp(req)}`, MAX_PER_IP)) return reply(429, { ok: false, error: RATE });
 
   let b: Record<string, unknown>;
   try { b = await req.json(); } catch { return reply(400, { ok: false, error: "Invalid request" }); }
@@ -51,6 +75,10 @@ Deno.serve(async (req) => {
   const name = s("name", 120), email = s("email", 200), retreat = s("retreat", 120), message = s("message", 5000);
   if (name.length < 2) return reply(400, { ok: false, error: "Please add your name." });
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return reply(400, { ok: false, error: "Please enter a valid email address." });
+
+  if (tooMany(`email:${email.toLowerCase()}`, MAX_PER_EMAIL)) {
+    return reply(429, { ok: false, error: RATE });
+  }
 
   const heading = "New request from the santoshretreats.com Request info form";
   const html = `<h2 style="font-family:Georgia,serif">${heading}</h2>

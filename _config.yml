@@ -1,0 +1,10 @@
+# GitHub Pages currently publishes this repository from main /.
+# Jekyll copies the public site and leaves internal source in the repo only.
+exclude:
+  - supabase
+  - scripts
+  - tests
+  - docs
+  - "*.md"
+  - "**/*.md"
+  - _config.yml

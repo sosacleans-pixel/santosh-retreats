@@ -11,6 +11,9 @@
   var status = document.getElementById('req-status');
   var sending = false;
   var FALLBACK = 'Sorry, your request did not go through. Please try again, or email hello.santoshretreats@gmail.com.';
+  var RATE_LIMIT = 'Please wait a few minutes before sending another request, or email hello.santoshretreats@gmail.com.';
+  var COOLDOWN_MS = 20000;
+  var lastSent = 0;
 
   function show(msg) {
     if (!status) return;
@@ -22,6 +25,7 @@
     e.preventDefault();
     if (sending) return;
     if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (Date.now() - lastSent < COOLDOWN_MS) { show(RATE_LIMIT); return; }
     show('');
 
     var fd = new FormData(form);
@@ -42,10 +46,18 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     }).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.ok === true; });
-    }).then(function (ok) {
-      if (ok) { window.location.href = '/thanks.html'; return; }
-      throw new Error('send failed');
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        return { status: r.status, ok: r.ok && j.ok === true, error: j.error || '' };
+      });
+    }).then(function (result) {
+      if (result.ok) {
+        lastSent = Date.now();
+        window.location.href = '/thanks.html';
+        return;
+      }
+      sending = false;
+      if (btn) { btn.disabled = false; btn.textContent = btnText; }
+      show(result.status === 429 ? (result.error || RATE_LIMIT) : FALLBACK);
     }).catch(function () {
       sending = false;
       if (btn) { btn.disabled = false; btn.textContent = btnText; }
