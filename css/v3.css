@@ -92,8 +92,8 @@ sup a{text-decoration:none;font-size:.7em;padding:0 2px}
 .hero-scroll{position:absolute;right:var(--pad);top:45%;z-index:2;display:none;flex-direction:column;align-items:center;gap:.8rem;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;writing-mode:vertical-rl;color:#fff}
 .hero-scroll i{width:2px;height:60px;background:linear-gradient(#fff,transparent)}
 @media (min-width:980px){.hero-scroll{display:flex}}
-/* subnav */
-.subnav{position:sticky;top:var(--subnav-top,3.6rem);z-index:60;background:var(--sun);border-bottom:1px solid rgba(29,29,23,.08)}
+/* subnav: stays in the page flow after the hero, so scrolling down leaves only the top header pinned */
+.subnav{position:relative;z-index:60;background:var(--sun);border-bottom:1px solid rgba(29,29,23,.08)}
 .subnav ul{list-style:none;margin:0 auto;max-width:var(--max);padding:.55rem var(--pad);display:flex;gap:1.6rem;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
 .subnav ul::-webkit-scrollbar{display:none}
 .subnav a{text-decoration:none;font-size:.9rem;font-weight:600;padding:.2rem 0;border-bottom:2px solid transparent;transition:border-color .3s}
@@ -489,7 +489,7 @@ img.avatar{object-fit:cover;padding:0}
 /* v3.10 preview: tighter seam between What's included and Our retreats (both cream), and wider retreat cards on large screens */
 #included{padding-bottom:clamp(1.5rem,2.8vw,2.5rem)}
 #retreats .dest-pin{padding-top:clamp(1.5rem,2.8vw,2.5rem)}
-/* Keep the Retreats anchor landing with the heading below the fixed header and sticky subnav when the top padding is smaller. */
+/* Keep the Retreats anchor landing with the heading below the fixed header when the top padding is smaller. */
 #retreats{scroll-margin-top:6.5rem}
 @media (min-width:1280px){#retreats .dest-pin.wrap{max-width:1520px;padding-left:clamp(2rem,3vw,3rem);padding-right:clamp(2rem,3vw,3rem)}}
 /* Bigger, more legible top-left brand (mark and name) on every page header */
@@ -521,9 +521,9 @@ img.avatar{object-fit:cover;padding:0}
 /* v3.12 preview: compact olive Request info panel on the FAQ page (desktop) */
 @media (min-width:900px){.faq-cta.cta{padding-top:4.5rem;padding-bottom:4.5rem}}
 
-/* v3.12 preview: keep anchor jumps clear of the fixed header and sticky subnav so the small section label stays visible (Who it's for and Included lost their top padding above) */
+/* v3.12 preview: keep anchor jumps clear of the fixed header so the small section label stays visible (Who it's for and Included lost their top padding above) */
 #who,#included{scroll-margin-top:7rem}
-/* v3.12 preview: on phones, keep anchor jumps clear of the fixed header and sticky subnav so the small section label stays visible */
+/* v3.12 preview: on phones, keep anchor jumps clear of the fixed header so the small section label stays visible */
 @media (max-width:820px){
   #about,#who,#included,#retreats{scroll-margin-top:7rem}
   #request-info{scroll-margin-top:7.5rem}
@@ -663,16 +663,16 @@ body:has(.hero) .nav.scrolled{padding-top:.7rem}
   .nav ul{transition:top .5s cubic-bezier(.4,0,.2,1)}
 }
 
-/* Home (hero): sticky subnav sits flush under the scrolled header (taller brand); 3.6rem matched the old header only */
-body:has(.hero){--nav-scrolled-h:calc(.7rem + 72px + .7rem);--subnav-top:var(--nav-scrolled-h);--scroll-pad-bars:calc(var(--nav-scrolled-h) + 2.75rem)}
+/* Home (hero): only the scrolled header stays pinned, so anchor jumps clear that bar */
+body:has(.hero){--nav-scrolled-h:calc(.7rem + 72px + .7rem);--scroll-pad-bars:calc(var(--nav-scrolled-h) + .75rem)}
 body:has(.hero) #about,body:has(.hero) #who,body:has(.hero) #included,body:has(.hero) #retreats,body:has(.hero) #custom-retreats{scroll-margin-top:var(--scroll-pad-bars)}
 body:has(.hero) #request-info,body:has(.hero) .req-form{scroll-margin-top:calc(var(--scroll-pad-bars) + .5rem)}
 @media (max-width:820px){
-  body:has(.hero){--nav-scrolled-h:calc(.7rem + 48px + .7rem + 6px);--subnav-top:var(--nav-scrolled-h)}
+  body:has(.hero){--nav-scrolled-h:calc(.7rem + 48px + .7rem + 6px)}
   body:has(.hero) #about,body:has(.hero) #who,body:has(.hero) #included,body:has(.hero) #retreats{scroll-margin-top:var(--scroll-pad-bars)}
 }
 @media (max-width:480px){
-  body:has(.hero){--nav-scrolled-h:calc(.7rem + 42px + .7rem + 6px);--subnav-top:var(--nav-scrolled-h)}
+  body:has(.hero){--nav-scrolled-h:calc(.7rem + 42px + .7rem + 6px)}
 }
 /* SEO: retreat detail pages and homepage card links */
 .dc-cover{display:block;position:relative;text-decoration:none;color:inherit}
