@@ -81,15 +81,15 @@ sup a{text-decoration:none;font-size:.7em;padding:0 2px}
 .hs-dot[aria-current="true"]{background:#fff}
 .hs-arrow:focus-visible,.hs-dot:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 @media (max-width:979px){.hero-slides{top:calc(2.6rem + 72px + .7rem + .85rem)}}
-.hero-copy{position:relative;z-index:2;width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad) clamp(2rem,7vh,4.5rem);color:#fff;display:grid;gap:1.4rem;align-items:end}
+.hero-copy{position:relative;z-index:2;width:100%;max-width:var(--max);min-width:0;margin:0 auto;padding:0 var(--pad) clamp(2rem,7vh,4.5rem);color:#fff;display:grid;gap:1.4rem;align-items:end}
 @media (min-width:980px){.hero-copy{grid-template-columns:minmax(0,1fr) auto;column-gap:4rem}}
 .hero-title{font-size:clamp(4.2rem,16vw,15rem);line-height:.82;letter-spacing:-.05em;margin:0}
 .hero-title .line{display:block}
 @media (min-width:980px){.hero-title{font-size:clamp(5.5rem,12.5vw,12rem)}.hero-title .line{padding-right:.08em}}
 .char{display:inline-block}
 .split-word{display:inline-block;white-space:nowrap;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
-.hero-panel{max-width:400px}
-.hero-tag{font-weight:800;font-size:1.6rem;line-height:1.1;margin:0 0 .5rem}
+.hero-panel{max-width:min(400px,100%);min-width:0}
+.hero-tag{font-weight:800;font-size:1.6rem;line-height:1.1;margin:0 0 .5rem;max-width:100%;overflow-wrap:break-word}
 .hero-tag em{font-size:1.15em}
 .hero-panel p{margin:0 0 1.2rem}
 .cta-row{display:flex;flex-wrap:wrap;gap:.6rem}
@@ -509,9 +509,15 @@ img.avatar{object-fit:cover;padding:0}
 @media (max-width:480px){.nav a.brand,.legal-nav a.brand{font-size:1.2rem}.nav a.brand svg,.legal-nav a.brand svg{width:38px;height:38px}}
 
 /* v3.11 preview: 2027 retreat dates line under the hero tagline */
-.hero-panel .hero-dates{display:flex;flex-direction:column;gap:.15rem;margin:-.5rem 0 1.2rem;font-weight:600;font-size:.92rem;line-height:1.35;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.35)}
-.hero-dates span{display:block;white-space:nowrap}
-@media (max-width:979px){.hero-panel .hero-dates{font-size:clamp(.66rem,3.3vw,.92rem)}}
+.hero-panel .hero-dates{display:flex;flex-direction:column;gap:.15rem;margin:-.5rem 0 1.2rem;font-weight:600;font-size:.92rem;line-height:1.35;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.35);max-width:100%}
+.hero-dates span{display:block;white-space:nowrap;max-width:100%}
+@media (max-width:979px){
+  .hero-panel .hero-dates{font-size:clamp(.66rem,3.3vw,.92rem)}
+  .hero-dates span{white-space:normal;overflow-wrap:break-word}
+}
+@media (max-width:390px){
+  .hero-tag{font-size:clamp(1.28rem,5.6vw,1.5rem)}
+}
 
 /* v3.12 preview: tighter About to Who it's for and Who it's for to Included seams (same rhythm as the Included to Our retreats seam) */
 #about{padding-bottom:clamp(1.75rem,3vw,2.75rem)}
@@ -560,8 +566,8 @@ img.avatar{object-fit:cover;padding:0}
 /* Headings: avoid a single short word on the last line */
 h2,h3,.split-big{text-wrap:balance}
 .sec-head p:not(.kicker),.dest-lede,.split-copy p:not(.kicker){text-wrap:pretty}
-/* Hero tagline on phones: keep "Return to balance." together instead of splitting after "Return to" */
-@media (max-width:520px){.hero-tag em{white-space:nowrap}}
+/* Hero tagline on phones: keep the English closer together; allow the longer Spanish closer to wrap */
+@media (max-width:520px){html[lang^="en"] .hero-tag em{white-space:nowrap}}
 /* Retreat cards: align the duration line and give the description a steady rhythm */
 .dc-meta{margin:.1rem 0 0;font-size:.95rem;font-weight:600;color:var(--muted)}
 .dc-sub{line-height:1.3}
