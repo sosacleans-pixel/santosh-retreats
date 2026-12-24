@@ -54,6 +54,11 @@
     return n === 1 ? singular : plural;
   }
 
+  var es = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
+  var unitWords = es
+    ? { months: ['mes', 'meses'], weeks: ['semana', 'semanas'], days: ['día', 'días'] }
+    : { months: ['month', 'months'], weeks: ['week', 'weeks'], days: ['day', 'days'] };
+
   function breakdown(today, start) {
     var months = (start.y - today.y) * 12 + (start.m - today.m);
     var cursor = addMonths(today, months);
@@ -68,6 +73,11 @@
   }
 
   function sentence(parts) {
+    if (es) {
+      return 'Empieza en ' + parts.months + ' ' + unitWord(parts.months, unitWords.months[0], unitWords.months[1]) +
+        ', ' + parts.weeks + ' ' + unitWord(parts.weeks, unitWords.weeks[0], unitWords.weeks[1]) +
+        ' y ' + parts.days + ' ' + unitWord(parts.days, unitWords.days[0], unitWords.days[1]);
+    }
     return 'Starts in ' + parts.months + ' ' + unitWord(parts.months, 'month', 'months') +
       ', ' + parts.weeks + ' ' + unitWord(parts.weeks, 'week', 'weeks') +
       ', and ' + parts.days + ' ' + unitWord(parts.days, 'day', 'days');
@@ -93,7 +103,7 @@
         var num = el.querySelector('[data-unit="' + key + '"]');
         var word = el.querySelector('[data-label="' + key + '"]');
         if (num) num.textContent = String(parts[key]);
-        if (word) word.textContent = unitWord(parts[key], key.slice(0, -1), key);
+        if (word) word.textContent = unitWord(parts[key], unitWords[key][0], unitWords[key][1]);
       });
       text.textContent = sentence(parts);
       return;
@@ -102,11 +112,11 @@
     if (label) label.hidden = true;
     if (units) units.hidden = true;
     if (end && compareYmd(today, end) > 0) {
-      text.textContent = 'This retreat has ended';
+      text.textContent = es ? 'Este retiro ya terminó' : 'This retreat has ended';
     } else if (compareYmd(today, start) === 0) {
-      text.textContent = 'This retreat starts today';
+      text.textContent = es ? 'Este retiro empieza hoy' : 'This retreat starts today';
     } else {
-      text.textContent = 'This retreat is underway';
+      text.textContent = es ? 'Este retiro está en curso' : 'This retreat is underway';
     }
   }
 
