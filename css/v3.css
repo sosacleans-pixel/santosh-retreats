@@ -657,3 +657,27 @@ body:has(.hero) .nav.scrolled{padding-top:.7rem}
   /* open mobile menu follows the header as it glides between the top and scrolled positions */
   .nav ul{transition:top .5s cubic-bezier(.4,0,.2,1)}
 }
+/* SEO preview 2026-12-24: retreat detail pages and homepage card links */
+.dc-cover{display:block;position:relative;text-decoration:none;color:inherit}
+.dc-cover picture,.dc-cover img{width:100%}
+.dc-title-link{text-decoration:none;color:inherit}
+.dc-title-link:hover{text-decoration:underline;text-underline-offset:4px}
+.sec-head-link{text-decoration:none;color:inherit}
+.sec-head-link:hover{text-decoration:underline;text-underline-offset:4px}
+.retreat-detail{padding-top:clamp(8.5rem,14vw,11rem);padding-bottom:clamp(2.5rem,6vw,4rem);max-width:720px}
+.retreat-detail h1{font-size:clamp(2.3rem,5.2vw,4.4rem);margin-bottom:.4rem}
+.retreat-meta{color:var(--muted);margin:0 0 1.6rem;font-weight:600}
+.retreat-hero-img{margin:0 0 2rem;border-radius:var(--r);overflow:hidden;border:1px solid rgba(29,29,23,.08)}
+.retreat-hero-img img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.retreat-credit{font-size:.78rem;margin:.5rem 1rem 1rem;color:var(--muted)}
+.retreat-prose h2{font-size:1.6rem;margin:2rem 0 .75rem}
+.retreat-prose p{color:var(--muted);font-size:1.05rem}
+.retreat-list{margin:0 0 1.4rem;padding:0 0 0 1.2rem;color:var(--muted)}
+.retreat-list li{margin-bottom:.5rem}
+.retreat-note{font-size:.95rem}
+.retreat-cta-row{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin-top:2rem}
+.retreat-back{font-weight:600;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+.retreat-prose-lead{font-size:1.15rem;color:var(--muted);max-width:52ch;margin:0 0 2rem}
+.custom-tiles-page{margin-bottom:2rem}
+.custom-tiles-page .tile h2{font-size:1.35rem;margin:0 0 .45em}
+.custom-cta-page{margin-top:1rem}
