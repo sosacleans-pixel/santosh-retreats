@@ -28,9 +28,11 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "@id": "https://santoshretreats.com/faq.html#faq",
-  "mainEntity": [
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "@id": "https://santoshretreats.com/faq.html#faq",
+      "mainEntity": [
     {
       "@type": "Question",
       "name": "What's included?",
@@ -86,6 +88,26 @@
         "@type": "Answer",
         "text": "Yes. Most needs, including gluten-free, dairy-free and allergen-specific requests, can be accommodated. Just let the team know in advance."
       }
+    }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://santoshretreats.com/faq.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://santoshretreats.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FAQ",
+          "item": "https://santoshretreats.com/faq.html"
+        }
+      ]
     }
   ]
 }
