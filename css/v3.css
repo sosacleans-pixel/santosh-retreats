@@ -615,3 +615,12 @@ body:has(.hero) .nav a.brand svg{width:72px;height:72px}
   body:has(.hero) .nav a.brand{font-size:2.25rem}
   body:has(.hero) .nav a.brand svg{width:56px;height:56px}
 }
+
+/* Included: two-column list so the list matches the intro height */
+@media (min-width:980px){
+  .incl-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);align-items:start;gap:2.75rem}
+  .incl .sec-head{margin-bottom:0}
+  .incl-list{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem}
+  .incl-list li{padding:.85rem 0}
+  .incl-list li{gap:1rem}
+}
