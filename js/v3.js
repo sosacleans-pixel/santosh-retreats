@@ -32,7 +32,14 @@
   /* nav: switch to the solid cream bar once the page leaves the top (legibility over the hero photo) */
   var nav = $('.nav');
   if (nav) {
-    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 40); };
+    /* hysteresis: switch to the solid bar past 40 px, switch back only below 12 px, so it never flickers near the threshold */
+    var isScrolled = false;
+    var onScroll = function () {
+      var y = window.scrollY;
+      if (!isScrolled && y > 40) isScrolled = true;
+      else if (isScrolled && y < 12) isScrolled = false;
+      nav.classList.toggle('scrolled', isScrolled);
+    };
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   }
 
