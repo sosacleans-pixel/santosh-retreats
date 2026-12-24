@@ -43,6 +43,37 @@
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   }
 
+  /* sticky yellow bar: pin it to the live header height so there is no gap or overlap */
+  var subnav = $('.subnav');
+  var syncPinnedBars = function () {
+    if (!nav) return;
+    document.documentElement.style.setProperty('--nav-h', nav.getBoundingClientRect().height + 'px');
+    if (subnav) document.documentElement.style.setProperty('--subnav-h', subnav.getBoundingClientRect().height + 'px');
+  };
+  if (nav) {
+    syncPinnedBars();
+    window.addEventListener('resize', syncPinnedBars);
+    window.addEventListener('load', syncPinnedBars);
+    nav.addEventListener('transitionend', syncPinnedBars);
+    if (window.ResizeObserver) {
+      var barRo = new ResizeObserver(syncPinnedBars);
+      barRo.observe(nav);
+      if (subnav) barRo.observe(subnav);
+    }
+    if (window.MutationObserver) {
+      var navClassWatch = new MutationObserver(function () {
+        syncPinnedBars();
+        var start = performance.now();
+        var tick = function (now) {
+          syncPinnedBars();
+          if (now - start < 560) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+      navClassWatch.observe(nav, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
   /* FAQ accordion */
   $$('.acc button').forEach(function (b) {
     b.addEventListener('click', function () {
