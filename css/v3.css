@@ -625,26 +625,28 @@ body:has(.hero) .nav a.brand svg{width:72px;height:72px}
   .incl-list li{gap:1rem}
 }
 
-/* Preview: smooth header switch on scroll. Scrolling down: the bar eases up to the top and the logo, wordmark, links
-   and Inquire button turn dark first, then the cream background fades in behind them. Scrolling back up reverses it:
-   the cream fades out first, then the logo returns to white. Before and after states are unchanged.
-   Transparent start uses cream at 0 alpha so the fade never turns gray. */
+/* Preview: smooth header switch on scroll. The bar eases between its top and scrolled positions over half a second.
+   Scrolling down: the solid cream background and the dark logo, wordmark and links switch on together in one step as
+   the movement starts. Scrolling up: they switch off together in one step only after the bar has moved back down.
+   The background never fades through see-through and the logo never passes through gray, so the logo is always white
+   on the photo or dark on cream, and the slideshow controls never show through the bar.
+   Resting top (white on transparent) and resting scrolled (dark on cream) are unchanged. */
 .nav{background-color:rgba(242,232,220,0);box-shadow:0 1px 0 rgba(29,29,23,0);
-  transition:top .5s cubic-bezier(.4,0,.2,1),background-color .24s ease 0s,box-shadow .24s ease 0s,color .18s ease .2s}
+  transition:top .5s cubic-bezier(.4,0,.2,1),background-color 0s linear .5s,box-shadow 0s linear .5s,color 0s linear .5s}
 .nav.scrolled{background-color:var(--cream);
-  transition:top .5s cubic-bezier(.4,0,.2,1),background-color .24s ease .2s,box-shadow .24s ease .2s,color .18s ease 0s}
+  transition:top .5s cubic-bezier(.4,0,.2,1),background-color 0s linear 0s,box-shadow 0s linear 0s,color 0s linear 0s}
 /* Inquire (desktop): an ink copy of the button with a cream "Inquire" label wipes in over the cream button from left to
    right, and wipes back out on the way up. Every part of the label always sits on its own contrasting background. */
 @media (min-width:821px){
   .nav .btn-ink::after{content:"Inquire";position:absolute;inset:-1px;border-radius:inherit;background:var(--ink);color:var(--cream);
-    display:flex;align-items:center;justify-content:center;clip-path:inset(0 100% 0 0);transition:clip-path .26s ease .18s;z-index:1;pointer-events:none}
-  .nav.scrolled .btn-ink::after{clip-path:inset(0);transition:clip-path .26s ease 0s}
+    display:flex;align-items:center;justify-content:center;clip-path:inset(0 100% 0 0);transition:clip-path 0s linear .5s;z-index:1;pointer-events:none}
+  .nav.scrolled .btn-ink::after{clip-path:inset(0);transition:clip-path 0s linear 0s}
   /* keep the real button in its cream look; the copy above carries the scrolled look */
   .nav.scrolled .btn-ink{background:var(--cream);color:var(--ink)}
   /* same olive hover fill as before, drawn on the copy (the button's own hover fill sits underneath it) */
   .nav .btn-ink::after{background-color:var(--ink);background-image:linear-gradient(var(--olive),var(--olive));background-repeat:no-repeat;
-    background-position:0 100%;background-size:100% 0%;transition:clip-path .26s ease .18s,background-size .45s cubic-bezier(.7,0,.2,1)}
-  .nav.scrolled .btn-ink::after{transition:clip-path .26s ease 0s,background-size .45s cubic-bezier(.7,0,.2,1)}
+    background-position:0 100%;background-size:100% 0%;transition:clip-path 0s linear .5s,background-size .45s cubic-bezier(.7,0,.2,1)}
+  .nav.scrolled .btn-ink::after{transition:clip-path 0s linear 0s,background-size .45s cubic-bezier(.7,0,.2,1)}
   .nav .btn-ink:hover::after,.nav .btn-ink:focus-visible::after{background-size:100% 100%}
 }
 @media (max-width:820px){
