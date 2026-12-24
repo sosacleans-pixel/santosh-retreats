@@ -1,10 +1,10 @@
-/* Subtle photo shift for the homepage hero, retreat cards, and retreat page photos.
+/* Subtle photo shift for the homepage hero photos only.
    Desktop follows the pointer. A phone follows device tilt when the browser already
    allows it, otherwise a gentle scroll shift. No camera. Honors reduced motion. */
 (function () {
   'use strict';
 
-  var photos = Array.prototype.slice.call(document.querySelectorAll('.hero-img, .dc-photo img, .retreat-hero-img img'));
+  var photos = Array.prototype.slice.call(document.querySelectorAll('.hero-img'));
   if (!photos.length) return;
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -24,8 +24,8 @@
     return Math.max(min, Math.min(max, n));
   }
 
-  function maxShift(img) {
-    return img.classList.contains('hero-img') ? 12 : 8;
+  function maxShift() {
+    return 12;
   }
 
   function setShift(img, x, y) {
