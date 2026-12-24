@@ -710,12 +710,13 @@ body:has(.hero) #request-info,body:has(.hero) .req-form{scroll-margin-top:calc(v
 .custom-cta-page{margin-top:1rem}
 
 /* Wider main photo on the two retreat detail pages, desktop only.
-   The article column stays readable; the photo uses the full content width.
+   The photo uses the full content width. The text column keeps its readable
+   width and shares the photo's left edge.
    height:auto lets the 1600x900 photo keep its landscape crop instead of the
    HTML height locking the frame at 900px tall. Mobile is unchanged. */
 @media (min-width:900px){
   article.retreat-detail.wrap{max-width:var(--max)}
-  article.retreat-detail > :not(.retreat-hero-img){width:min(100%, calc(720px - 2 * var(--pad)));margin-left:auto;margin-right:auto}
+  article.retreat-detail > :not(.retreat-hero-img){width:min(100%, calc(720px - 2 * var(--pad)));margin-left:0;margin-right:auto}
   article.retreat-detail .retreat-hero-img img{height:auto}
 }
 
