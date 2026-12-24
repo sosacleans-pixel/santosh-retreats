@@ -719,13 +719,6 @@ body:has(.hero) #request-info,body:has(.hero) .req-form{scroll-margin-top:calc(v
   article.retreat-detail .retreat-hero-img img{height:auto}
 }
 
-/* Subtle shift on the homepage hero photos.
-   The image is scaled just enough that a small move does not show the frame edge. */
-.photo-shift{transform:translate3d(var(--photo-shift-x,0px),var(--photo-shift-y,0px),0) scale(1.055);transform-origin:center center;will-change:transform}
-@media (prefers-reduced-motion:reduce){
-  .photo-shift{transform:none;will-change:auto}
-}
-
 /* Header brand: same stacked SANTOSH / RETREATS lockup as the footer logo.
    Cream artwork over the hero photo; darkened on cream headers so it stays readable. */
 .nav a.brand,.legal-nav a.brand{gap:0;line-height:0}
