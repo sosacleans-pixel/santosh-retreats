@@ -686,7 +686,14 @@ body:has(.hero) #request-info,body:has(.hero) .req-form{scroll-margin-top:calc(v
 .sec-head-link:hover{text-decoration:underline;text-underline-offset:4px}
 .retreat-detail{padding-top:clamp(8.5rem,14vw,11rem);padding-bottom:clamp(2.5rem,6vw,4rem);max-width:720px}
 .retreat-detail h1{font-size:clamp(2.3rem,5.2vw,4.4rem);margin-bottom:.4rem}
-.retreat-meta{color:var(--muted);margin:0 0 1.6rem;font-weight:600}
+.retreat-meta{color:var(--muted);margin:0 0 .85rem;font-weight:600}
+.retreat-countdown{display:flex;flex-wrap:wrap;align-items:baseline;gap:.45rem .85rem;margin:0 0 1.5rem;color:var(--muted);font-size:.92rem}
+.retreat-countdown-label{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)}
+.retreat-countdown-units{display:flex;flex-wrap:wrap;gap:.7rem 1rem}
+.retreat-countdown-unit{display:inline-flex;align-items:baseline;gap:.28rem}
+.retreat-countdown-unit strong{font-size:1.15rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1}
+.no-js .retreat-countdown-live,.js .retreat-countdown-fallback{display:none}
+.js .retreat-countdown-live{display:contents}
 .retreat-hero-img{margin:0 0 2rem;border-radius:var(--r);overflow:hidden;border:1px solid rgba(29,29,23,.08)}
 .retreat-hero-img img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .retreat-credit{font-size:.78rem;margin:.5rem 1rem 1rem;color:var(--muted)}
@@ -701,6 +708,16 @@ body:has(.hero) #request-info,body:has(.hero) .req-form{scroll-margin-top:calc(v
 .custom-tiles-page{margin-bottom:2rem}
 .custom-tiles-page .tile h2{font-size:1.35rem;margin:0 0 .45em}
 .custom-cta-page{margin-top:1rem}
+
+/* Preview: wider main photo on the two retreat detail pages, desktop only.
+   The article column stays readable; the photo uses the full content width.
+   height:auto lets the 1600x900 photo keep its landscape crop instead of the
+   HTML height locking the frame at 900px tall. Mobile is unchanged. */
+@media (min-width:900px){
+  article.retreat-detail.wrap{max-width:var(--max)}
+  article.retreat-detail > :not(.retreat-hero-img){width:min(100%, calc(720px - 2 * var(--pad)));margin-left:auto;margin-right:auto}
+  article.retreat-detail .retreat-hero-img img{height:auto}
+}
 
 /* Subtle shift on the prominent hero and retreat photos.
    The image is scaled just enough that a small move does not show the frame edge. */
