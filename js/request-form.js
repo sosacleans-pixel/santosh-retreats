@@ -10,8 +10,14 @@
   var btnText = btn ? btn.textContent : '';
   var status = document.getElementById('req-status');
   var sending = false;
-  var FALLBACK = 'Sorry, your request did not go through. Please try again, or email hello.santoshretreats@gmail.com.';
-  var RATE_LIMIT = 'Please wait a few minutes before sending another request, or email hello.santoshretreats@gmail.com.';
+  var es = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
+  var FALLBACK = es
+    ? 'Lo sentimos, tu solicitud no se envió. Inténtalo de nuevo o escribe a hello.santoshretreats@gmail.com.'
+    : 'Sorry, your request did not go through. Please try again, or email hello.santoshretreats@gmail.com.';
+  var RATE_LIMIT = es
+    ? 'Espera unos minutos antes de enviar otra solicitud, o escribe a hello.santoshretreats@gmail.com.'
+    : 'Please wait a few minutes before sending another request, or email hello.santoshretreats@gmail.com.';
+  var SENDING = es ? 'Enviando...' : 'Sending...';
   var COOLDOWN_MS = 20000;
   var lastSent = 0;
 
@@ -39,7 +45,7 @@
     };
 
     sending = true;
-    if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+    if (btn) { btn.disabled = true; btn.textContent = SENDING; }
 
     fetch(form.action, {
       method: 'POST',

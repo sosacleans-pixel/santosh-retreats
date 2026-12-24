@@ -13,7 +13,10 @@
   var alts = Array.prototype.slice.call(root.querySelectorAll('.hero-alt'));
   if (!base || !alts.length) return;
   var slides = [base].concat(alts);
-  var labels = ['Cabarete beach with a surfer', 'Sunset beach', 'The Watchman, Zion', 'Bryce Canyon from Inspiration Point', 'Cabarete palms', 'Cabarete kitesurf', 'Virgin River, Zion', 'Bryce Canyon hoodoos on the Peek-A-Boo trail'];
+  var es = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
+  var labels = es
+    ? ['Playa de Cabarete con un surfista', 'Playa al atardecer', 'The Watchman, Zion', 'Bryce Canyon desde Inspiration Point', 'Palmeras de Cabarete', 'Kitesurf en Cabarete', 'Río Virgin, Zion', 'Hoodoos de Bryce Canyon en el sendero Peek-A-Boo']
+    : ['Cabarete beach with a surfer', 'Sunset beach', 'The Watchman, Zion', 'Bryce Canyon from Inspiration Point', 'Cabarete palms', 'Cabarete kitesurf', 'Virgin River, Zion', 'Bryce Canyon hoodoos on the Peek-A-Boo trail'];
   var credits = [
     'Photo: <a href="https://commons.wikimedia.org/wiki/File:Cabarete,_Dominican_Republic_(8644953576).jpg" target="_blank" rel="noopener noreferrer">Alex Proimos</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer license">CC BY 2.0</a>',
     'Photo: Salim Heyaime',
@@ -24,6 +27,7 @@
     'Photo: <a href="https://commons.wikimedia.org/wiki/File:A_view_of_the_Virgin_River_from_Zion.jpg" target="_blank" rel="noopener noreferrer">Chad Woodward</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer license">CC BY-SA 4.0</a>',
     'Photo: <a href="https://commons.wikimedia.org/wiki/File:Hoodoos_in_Bryce_Canyon.jpg" target="_blank" rel="noopener noreferrer">Paxson Woelber</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer license">CC BY-SA 3.0</a>'
   ];
+  if (es) credits.forEach(function (_, i) { credits[i] = credits[i].replace(/^Photo:/, 'Foto:'); });
   var credit = document.getElementById('hero-credit');
   var cur = 0;
 
@@ -39,17 +43,17 @@
   var nav = document.createElement('div');
   nav.className = 'hero-slides';
   nav.setAttribute('role', 'group');
-  nav.setAttribute('aria-label', 'Hero photos');
+  nav.setAttribute('aria-label', es ? 'Fotos del inicio' : 'Hero photos');
   var prev = document.createElement('button');
-  prev.type = 'button'; prev.className = 'hs-arrow hs-prev'; prev.setAttribute('aria-label', 'Previous photo'); prev.innerHTML = '<span aria-hidden="true">&#8249;</span>';
+  prev.type = 'button'; prev.className = 'hs-arrow hs-prev'; prev.setAttribute('aria-label', es ? 'Foto anterior' : 'Previous photo'); prev.innerHTML = '<span aria-hidden="true">&#8249;</span>';
   var next = document.createElement('button');
-  next.type = 'button'; next.className = 'hs-arrow hs-next'; next.setAttribute('aria-label', 'Next photo'); next.innerHTML = '<span aria-hidden="true">&#8250;</span>';
+  next.type = 'button'; next.className = 'hs-arrow hs-next'; next.setAttribute('aria-label', es ? 'Foto siguiente' : 'Next photo'); next.innerHTML = '<span aria-hidden="true">&#8250;</span>';
   var dots = document.createElement('div');
   dots.className = 'hs-dots';
   var dotEls = slides.map(function (_, i) {
     var d = document.createElement('button');
     d.type = 'button'; d.className = 'hs-dot';
-    d.setAttribute('aria-label', 'Photo ' + (i + 1) + ' of ' + slides.length + ': ' + labels[i]);
+    d.setAttribute('aria-label', (es ? 'Foto ' : 'Photo ') + (i + 1) + (es ? ' de ' : ' of ') + slides.length + ': ' + labels[i]);
     d.addEventListener('click', function () { show(i); });
     dots.appendChild(d);
     return d;

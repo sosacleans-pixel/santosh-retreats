@@ -13,36 +13,43 @@
   var CYCLE = 5600;
   var FADE = 1200;
 
+  var es = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
   var slides = [
     {
       key: 'dr',
-      wide: 'img/cabarete-palms-1600.webp',
-      narrow: 'img/cabarete-palms-900.webp',
-      fallback: 'img/cabarete-palms-1600.jpg',
+      wide: '/img/cabarete-palms-1600.webp',
+      narrow: '/img/cabarete-palms-900.webp',
+      fallback: '/img/cabarete-palms-1600.jpg',
       position: '40% 60%',
-      alt: "Two palm trees lean over golden sand and turquoise Caribbean water on a sunny day at Cabarete, on the Dominican Republic's north coast.",
-      place: 'Dominican Republic',
-      credit: 'Photo: <a href="https://www.pexels.com/photo/palm-trees-at-the-beach-12510121/" target="_blank" rel="noopener noreferrer">Joshua Carter</a> / Pexels'
+      alt: es
+        ? 'Dos palmeras se inclinan sobre la arena dorada y el agua turquesa del Caribe en un día soleado en Cabarete, en la costa norte de la República Dominicana.'
+        : "Two palm trees lean over golden sand and turquoise Caribbean water on a sunny day at Cabarete, on the Dominican Republic's north coast.",
+      place: es ? 'República Dominicana' : 'Dominican Republic',
+      credit: (es ? 'Foto: ' : 'Photo: ') + '<a href="https://www.pexels.com/photo/palm-trees-at-the-beach-12510121/" target="_blank" rel="noopener noreferrer">Joshua Carter</a> / Pexels'
     },
     {
       key: 'zion',
-      wide: 'img/zion-watchman-1600.webp',
-      narrow: 'img/zion-watchman-800.webp',
-      fallback: 'img/zion-watchman-1600.jpg',
+      wide: '/img/zion-watchman-1600.webp',
+      narrow: '/img/zion-watchman-800.webp',
+      fallback: '/img/zion-watchman-1600.jpg',
       position: '50% 45%',
-      alt: 'The Watchman rises over the Virgin River at sunset in Zion National Park, Utah.',
+      alt: es
+        ? 'The Watchman se eleva sobre el río Virgin al atardecer en el Parque Nacional Zion, Utah.'
+        : 'The Watchman rises over the Virgin River at sunset in Zion National Park, Utah.',
       place: 'Zion, Utah',
-      credit: 'Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Watchman,_Zion_National_Park_-_Flickr_-_Joe_Parks.jpg" target="_blank" rel="noopener noreferrer">Joe Parks</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer license">CC BY 2.0</a> (cropped)'
+      credit: (es ? 'Foto: ' : 'Photo: ') + '<a href="https://commons.wikimedia.org/wiki/File:The_Watchman,_Zion_National_Park_-_Flickr_-_Joe_Parks.jpg" target="_blank" rel="noopener noreferrer">Joe Parks</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer license">CC BY 2.0</a> ' + (es ? '(recortada)' : '(cropped)')
     },
     {
       key: 'bryce',
-      wide: 'img/hero-utah-bryce-inspiration-1400.webp',
-      narrow: 'img/hero-utah-bryce-inspiration-800.webp',
-      fallback: 'img/hero-utah-bryce-inspiration-1400.jpg',
+      wide: '/img/hero-utah-bryce-inspiration-1400.webp',
+      narrow: '/img/hero-utah-bryce-inspiration-800.webp',
+      fallback: '/img/hero-utah-bryce-inspiration-1400.jpg',
       position: '50% 45%',
-      alt: 'Orange hoodoos fill the amphitheater below Inspiration Point at Bryce Canyon National Park, Utah.',
+      alt: es
+        ? 'Hoodoos naranjas llenan el anfiteatro bajo Inspiration Point en el Parque Nacional Bryce Canyon, Utah.'
+        : 'Orange hoodoos fill the amphitheater below Inspiration Point at Bryce Canyon National Park, Utah.',
       place: 'Bryce, Utah',
-      credit: 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bryce_Canyon_View_of_the_Hoodoos_from_Inspiration.jpg" target="_blank" rel="noopener noreferrer">Pierre Andr\u00e9 Leclercq</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer license">CC BY-SA 4.0</a>'
+      credit: (es ? 'Foto: ' : 'Photo: ') + '<a href="https://commons.wikimedia.org/wiki/File:Bryce_Canyon_View_of_the_Hoodoos_from_Inspiration.jpg" target="_blank" rel="noopener noreferrer">Pierre Andr\u00e9 Leclercq</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer license">CC BY-SA 4.0</a>'
     }
   ];
 

@@ -44,6 +44,7 @@ sup a{text-decoration:none;font-size:.7em;padding:0 2px}
 .brand svg{width:30px;height:30px}
 .nav ul{list-style:none;display:flex;align-items:center;gap:1.8rem;margin:0;padding:0}
 .nav a:not(.btn){text-decoration:none;font-weight:600;font-size:.95rem}
+.nav a.lang-switch{font-size:.78rem;letter-spacing:.12em;font-weight:700}
 .nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
 .nav:not(.scrolled) .btn-ink{background:var(--cream);color:var(--ink)}
 .nav-toggle{display:none}

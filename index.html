@@ -25,12 +25,17 @@
 <meta name="twitter:image" content="https://santoshretreats.com/img/og-image.jpg?v=20261126a">
 <meta name="twitter:image:alt" content="Santosh Retreats: wellness retreats in Utah and the Caribbean.">
 <link rel="canonical" href="https://santoshretreats.com/">
+<link rel="alternate" hreflang="en-US" href="https://santoshretreats.com/">
+<link rel="alternate" hreflang="en" href="https://santoshretreats.com/">
+<link rel="alternate" hreflang="es-DO" href="https://santoshretreats.com/es/">
+<link rel="alternate" hreflang="es" href="https://santoshretreats.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://santoshretreats.com/">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["Organization", "TravelAgency"],
+      "@type": ["Organization", "TravelAgency", "LocalBusiness"],
       "@id": "https://santoshretreats.com/#organization",
       "name": "Santosh Retreats",
       "legalName": "Coach Salim Heyaime LLC",
@@ -38,23 +43,51 @@
       "email": "hello.santoshretreats@gmail.com",
       "logo": "https://santoshretreats.com/img/santosh-logo-512.png?v=20261126a",
       "description": "Wellness and adventure retreats in Utah and the Dominican Republic blending movement, mindfulness and nature.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "UT",
+        "addressCountry": "US"
+      },
       "areaServed": [
         {
-          "@type": "Country",
-          "name": "Dominican Republic"
+          "@type": "AdministrativeArea",
+          "name": "Utah",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "United States"
+          }
         },
         {
-          "@type": "Country",
-          "name": "United States"
+          "@type": "Place",
+          "name": "Cabarete, Dominican Republic",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "Dominican Republic"
+          }
         }
       ],
       "parentOrganization": {
         "@type": "Organization",
-        "name": "Coach Salim Heyaime LLC"
+        "@id": "https://coachsalimheyaime.com/#business",
+        "name": "Coach Salim Heyaime LLC",
+        "url": "https://coachsalimheyaime.com/"
+      },
+      "founder": {
+        "@id": "https://coachsalimheyaime.com/#salim"
       },
       "sameAs": [
         "https://www.instagram.com/santoshretreats/",
         "https://www.facebook.com/profile.php?id=61578598605600"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://coachsalimheyaime.com/#salim",
+      "name": "Salim Heyaime",
+      "url": "https://coachsalimheyaime.com/about/",
+      "sameAs": [
+        "https://www.instagram.com/coachsalimheyaime/",
+        "https://www.youtube.com/@CoachSalimHeyaime"
       ]
     },
     {
@@ -110,6 +143,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#retreats">Retreats</a></li>
       <li><a href="/faq.html" target="_blank" rel="noopener noreferrer">FAQ</a></li>
+      <li><a class="lang-switch" href="/es/" hreflang="es" lang="es">ES</a></li>
       <li><a class="btn btn-ink btn-sm magnetic" href="#request-info">Inquire</a></li>
     </ul>
   </nav>
@@ -316,9 +350,9 @@
 </footer>
 </main>
 <script src="js/v3.js?v=20261224z" defer></script>
-<script src="js/request-form.js?v=20261224c" defer></script>
-<script src="js/hero-slides.js?v=20261220g" defer></script>
-<script src="js/about-board.js?v=20261220g" defer></script>
+<script src="js/request-form.js?v=20261224d" defer></script>
+<script src="js/hero-slides.js?v=20261224a" defer></script>
+<script src="js/about-board.js?v=20261224a" defer></script>
 <script src="/js/ga-events.js?v=20261221b" defer></script>
 <script src="/js/external-links.js" defer></script>
 </body>
