@@ -91,6 +91,8 @@ sup a{text-decoration:none;font-size:.7em;padding:0 2px}
 .hero-panel p{margin:0 0 1.2rem}
 .cta-row{display:flex;flex-wrap:wrap;gap:.6rem}
 .hero-scroll{position:absolute;right:var(--pad);top:45%;z-index:2;display:none;flex-direction:column;align-items:center;gap:.8rem;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;writing-mode:vertical-rl;color:#fff}
+a.hero-scroll{color:#fff;text-decoration:none;cursor:pointer;z-index:5}
+a.hero-scroll:focus-visible{outline:2px solid var(--sun);outline-offset:4px}
 .hero-scroll i{width:2px;height:60px;background:linear-gradient(#fff,transparent)}
 @media (min-width:980px){.hero-scroll{display:flex}}
 /* subnav: stays in the page flow after the hero, so scrolling down leaves only the top header pinned */
