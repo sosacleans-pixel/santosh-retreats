@@ -538,13 +538,13 @@ img.avatar{object-fit:cover;padding:0}
 }
 
 /* Custom retreats section (preview 2026-12-21): dedicated section below the two 2027 retreat cards, reusing the Who-it-is-for tiles */
-.custom{padding:clamp(4rem,8vw,6.5rem) 0;background:var(--paper)}
-.custom .sec-head{margin-bottom:2.2rem}
+.custom{padding:clamp(3.2rem,6.5vw,5.2rem) 0;background:var(--paper)}
+.custom .sec-head{margin-bottom:0}
 .custom-tiles{grid-template-columns:1fr}
 @media (min-width:640px){.custom-tiles{grid-template-columns:1fr}}
 @media (min-width:860px){.custom-tiles{grid-template-columns:repeat(3,1fr)}}
 .custom-tiles .tile{min-height:0}
-.custom-cta{margin-top:2.2rem;display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.4rem}
+.custom-cta{margin-top:1.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.4rem}
 .custom-mail{margin:0;font-size:.95rem;color:var(--muted)}
 .custom-mail a{color:var(--ink);font-weight:600}
 #custom-retreats{scroll-margin-top:7rem}
