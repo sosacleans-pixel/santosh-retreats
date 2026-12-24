@@ -370,6 +370,9 @@ img.avatar{object-fit:cover;padding:0}
 .legal h3{font-size:1.15rem;margin-top:1.4rem}
 .legal p,.legal li{color:var(--muted)}
 .legal-nav{position:fixed;top:1.9rem;left:0;right:0;z-index:70;display:flex;justify-content:space-between;align-items:center;padding:.8rem var(--pad);background:var(--cream);box-shadow:0 1px 0 rgba(29,29,23,.08)}
+.legal-nav-links{display:flex;align-items:center;gap:1.1rem}
+.legal-nav-links a:not(.btn){text-decoration:none;font-weight:600;font-size:.95rem}
+.legal-nav-links a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
 .tp picture{position:absolute;inset:0}
 .rm-card .btn-ink{color:var(--cream)}
 @media (min-width:900px){.trip-grid .tp-wide{aspect-ratio:auto}}
