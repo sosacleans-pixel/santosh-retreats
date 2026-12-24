@@ -675,7 +675,7 @@ body:has(.hero) #request-info,body:has(.hero) .req-form{scroll-margin-top:calc(v
   body:has(.hero){--nav-scrolled-h:calc(.7rem + 42px + .7rem + 6px)}
 }
 /* SEO: retreat detail pages and homepage card links */
-.dc-cover{display:block;position:relative;text-decoration:none;color:inherit}
+.dc-cover{display:block;position:absolute;inset:0;text-decoration:none;color:inherit}
 .dc-cover picture,.dc-cover img{width:100%}
 .dc-title-link{text-decoration:none;color:inherit}
 .dc-title-link:hover{text-decoration:underline;text-underline-offset:4px}
