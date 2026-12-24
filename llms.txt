@@ -13,10 +13,6 @@ Contact: hello.santoshretreats@gmail.com
 - [FAQ](https://santoshretreats.com/faq.html): Common questions about inclusions, travel, fitness level, solo travel, injuries, and dietary needs.
 - [Privacy & terms](https://santoshretreats.com/privacy.html): Privacy policy and terms.
 
-## Not listed here
-
-- `/scout` is for internal use only (noindex).
-
 ## Social
 
 - Instagram: https://www.instagram.com/santoshretreats/

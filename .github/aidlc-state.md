@@ -1,5 +1,7 @@
 # AIDLC state: SEO retreat pages preview
 
+Internal note for the preview branch only. Stored under `.github/` (not served by GitHub Pages on this site).
+
 ## Intent
 
 Prepare an unpublished SEO preview for santoshretreats.com: dedicated public pages for each 2027 retreat and for custom retreats, accurate JSON-LD, `llms.txt`, and sitemap updates. Salim approved review-only work. Stop before launch (no merge, deploy, DNS, or Search Console).
@@ -14,11 +16,12 @@ Prepare an unpublished SEO preview for santoshretreats.com: dedicated public pag
 | U4 | Homepage retreat card links; custom section links to custom page |
 | U5 | JSON-LD: Organization + WebSite + ItemList on home; Event + BreadcrumbList on retreat pages; Service on custom |
 | U6 | `/llms.txt` |
-| U7 | `sitemap.xml` (new public URLs; `/scout` omitted) |
+| U7 | `sitemap.xml` (new public URLs; `/scout` omitted and unmentioned in public files) |
 
 ## Constraints checked
 
 - No invented prices, dates beyond site copy, testimonials, awards, or venues
+- No invented Offer availability or validFrom in Event JSON-LD
 - Entity: Coach Salim Heyaime LLC; Santosh Retreats DBA
 - Contact: hello.santoshretreats@gmail.com
 - No em/en dashes in new copy
