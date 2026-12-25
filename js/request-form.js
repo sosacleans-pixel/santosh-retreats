@@ -58,7 +58,7 @@
     }).then(function (result) {
       if (result.ok) {
         lastSent = Date.now();
-        window.location.href = '/thanks.html';
+        window.location.href = es ? '/es/thanks.html' : '/thanks.html';
         return;
       }
       sending = false;
