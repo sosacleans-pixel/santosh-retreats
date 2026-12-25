@@ -43,29 +43,26 @@
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   }
 
-  /* sticky yellow bar: pin it to the live header height so there is no gap or overlap */
-  var subnav = $('.subnav');
-  var syncPinnedBars = function () {
+  /* keep anchor offsets matched to the live header height */
+  var syncNavHeight = function () {
     if (!nav) return;
     document.documentElement.style.setProperty('--nav-h', nav.getBoundingClientRect().height + 'px');
-    if (subnav) document.documentElement.style.setProperty('--subnav-h', subnav.getBoundingClientRect().height + 'px');
   };
   if (nav) {
-    syncPinnedBars();
-    window.addEventListener('resize', syncPinnedBars);
-    window.addEventListener('load', syncPinnedBars);
-    nav.addEventListener('transitionend', syncPinnedBars);
+    syncNavHeight();
+    window.addEventListener('resize', syncNavHeight);
+    window.addEventListener('load', syncNavHeight);
+    nav.addEventListener('transitionend', syncNavHeight);
     if (window.ResizeObserver) {
-      var barRo = new ResizeObserver(syncPinnedBars);
-      barRo.observe(nav);
-      if (subnav) barRo.observe(subnav);
+      var navRo = new ResizeObserver(syncNavHeight);
+      navRo.observe(nav);
     }
     if (window.MutationObserver) {
       var navClassWatch = new MutationObserver(function () {
-        syncPinnedBars();
+        syncNavHeight();
         var start = performance.now();
         var tick = function (now) {
-          syncPinnedBars();
+          syncNavHeight();
           if (now - start < 560) requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
@@ -93,15 +90,6 @@
       var tw = $('.track-wrap'); if (tw) tw.scrollLeft = 0;
     });
   });
-
-  /* sub-nav: highlight the current section link */
-  var spyLinks = $$('.subnav a');
-  if ('IntersectionObserver' in window) {
-    var spy = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) spyLinks.forEach(function (l) { l.classList.toggle('is-current', l.getAttribute('href') === '#' + e.target.id); }); });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    spyLinks.forEach(function (l) { var h = l.getAttribute('href'); var t = h.charAt(0) === '#' ? $(h) : null; if (t) spy.observe(t); });
-  }
 
   /* water-line texture: drawn once, static (no animation loop) */
   function flow(canvas) {
