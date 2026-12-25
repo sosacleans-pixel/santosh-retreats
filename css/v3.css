@@ -82,10 +82,17 @@ sup a{text-decoration:none;font-size:.7em;padding:0 2px}
 .hs-arrow:focus-visible,.hs-dot:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 @media (max-width:979px){.hero-slides{top:calc(2.6rem + 72px + .7rem + .85rem)}}
 .hero-copy{position:relative;z-index:2;width:100%;max-width:var(--max);min-width:0;margin:0 auto;padding:0 var(--pad) clamp(2rem,7vh,4.5rem);color:#fff;display:grid;gap:1.4rem;align-items:end}
-@media (min-width:980px){.hero-copy{grid-template-columns:minmax(0,1fr) auto;column-gap:4rem}}
-.hero-title{font-size:clamp(4.2rem,16vw,15rem);line-height:.82;letter-spacing:-.05em;margin:0}
-.hero-title .line{display:block}
-@media (min-width:980px){.hero-title{font-size:clamp(5.5rem,12.5vw,12rem)}.hero-title .line{padding-right:.08em}}
+@media (max-width:979px){.hero-copy{gap:2rem}.hero-title{padding-bottom:.18em}}
+.hero-title{font-size:clamp(4.2rem,16vw,15rem);line-height:.82;letter-spacing:-.05em;margin:0;max-width:100%}
+.hero-title .line{display:block;width:max-content;max-width:100%}
+@media (min-width:980px){
+  /* Keep the wordmark in the left column and the dates/CTA in the right column, with a fixed gap. */
+  .hero-copy{grid-template-columns:minmax(0,1fr) minmax(0,25rem);column-gap:clamp(1.5rem,3vw,4rem);align-items:end}
+  .hero-title{width:100%;font-size:clamp(3.4rem,calc((100vw - 2 * var(--pad) - 25rem - clamp(1.5rem, 3vw, 4rem)) / 3.55),12rem)}
+  .hero-title .line{padding-right:.08em}
+  .hero-panel{width:100%;max-width:25rem}
+  .hero-dates span{white-space:normal;overflow-wrap:break-word}
+}
 .char{display:inline-block}
 .split-word{display:inline-block;white-space:nowrap;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
 .hero-panel{max-width:min(400px,100%);min-width:0}
@@ -513,6 +520,9 @@ img.avatar{object-fit:cover;padding:0}
 .hero-dates span{display:block;white-space:nowrap;max-width:100%}
 @media (max-width:979px){
   .hero-panel .hero-dates{font-size:clamp(.66rem,3.3vw,.92rem)}
+  .hero-dates span{white-space:normal;overflow-wrap:break-word}
+}
+@media (min-width:980px){
   .hero-dates span{white-space:normal;overflow-wrap:break-word}
 }
 @media (max-width:390px){
