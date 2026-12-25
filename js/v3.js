@@ -117,6 +117,15 @@
 document.querySelectorAll('a[data-retreat]').forEach(function (a) {
   a.addEventListener('click', function () { var s = document.getElementById('rq-retreat'); if (s) s.value = a.getAttribute('data-retreat'); });
 });
+(function () {
+  var sel = document.getElementById('rq-retreat');
+  if (!sel) return;
+  var wanted = '';
+  try { wanted = new URLSearchParams(window.location.search).get('retreat') || ''; } catch (e) { wanted = ''; }
+  if (!wanted) return;
+  var match = Array.prototype.some.call(sel.options, function (o) { return o.value === wanted; });
+  if (match) sel.value = wanted;
+})();
 
 /* Custom retreats: when "Plan a custom retreat" is clicked, hint the message box to ask for destination, group size and target month (placeholder only; payload unchanged) */
 (function () {
