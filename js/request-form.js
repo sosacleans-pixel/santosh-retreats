@@ -58,7 +58,26 @@
     }).then(function (result) {
       if (result.ok) {
         lastSent = Date.now();
-        window.location.href = es ? '/es/thanks.html' : '/thanks.html';
+        var thanks = es ? '/es/thanks.html' : '/thanks.html';
+        var retreat = payload.retreat;
+        var sent = false;
+        function go() {
+          if (sent) return;
+          sent = true;
+          window.location.href = thanks;
+        }
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'generate_lead', {
+            form_name: 'santosh_inquiry',
+            retreat: retreat,
+            lang: es ? 'es' : 'en',
+            transport_type: 'beacon',
+            event_callback: go
+          });
+          setTimeout(go, 400);
+        } else {
+          go();
+        }
         return;
       }
       sending = false;
