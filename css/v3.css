@@ -733,6 +733,24 @@ body:has(.hero) #about,body:has(.hero) #who,body:has(.hero) #included,body:has(.
 .retreat-prose p{color:var(--muted);font-size:1.05rem}
 .retreat-list{margin:0 0 1.4rem;padding:0 0 0 1.2rem;color:var(--muted)}
 .retreat-list li{margin-bottom:.5rem}
+.villa-media{margin:1.8rem 0 1.5rem}
+.villa-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;align-items:end}
+.villa-grid figure{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid rgba(29,29,23,.08);background:var(--paper)}
+.villa-grid img,.villa-grid video{width:100%;height:auto;display:block;object-fit:cover}
+.villa-grid img{aspect-ratio:3/4}
+.villa-grid img.villa-pool{object-position:50% 48%}
+.villa-grid img.villa-terrace{object-position:50% 42%}
+.villa-clip{grid-column:1 / -1;justify-self:center;width:min(220px,68%)}
+.villa-clip video,.villa-clip .villa-poster{aspect-ratio:9/16;object-fit:cover;object-position:50% 50%}
+.villa-clip .villa-poster{display:none}
+@media (min-width:700px){
+  .villa-grid{grid-template-columns:1fr 1fr minmax(150px,190px)}
+  .villa-clip{grid-column:auto;justify-self:stretch;width:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .villa-clip video{display:none}
+  .villa-clip .villa-poster{display:block}
+}
 .retreat-note{font-size:.95rem}
 .retreat-cta-row{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin-top:2rem}
 .retreat-back{font-weight:600;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}

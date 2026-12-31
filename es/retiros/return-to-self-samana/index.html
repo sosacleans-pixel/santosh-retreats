@@ -97,7 +97,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261126a">
 <link rel="preload" href="/fonts/Bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts.css">
-<link rel="stylesheet" href="/css/v3.css?v=20261231c">
+<link rel="stylesheet" href="/css/v3.css?v=20261231d">
 <script>document.documentElement.classList.replace('no-js','js');</script>
 </head>
 <body class="subpage">
@@ -146,6 +146,30 @@
       <li>Masajes</li>
       <li>Tiempo tranquilo en Playa Bonita</li>
     </ul>
+    <section class="villa-media" aria-labelledby="villa-title">
+      <h2 id="villa-title">La villa</h2>
+      <div class="villa-grid">
+        <figure>
+          <picture>
+            <source type="image/webp" srcset="/img/villa-pool-900.webp 676w, /img/villa-pool-1600.webp 1202w" sizes="(min-width:700px) 220px, 45vw">
+            <img class="villa-pool" src="/img/villa-pool-1600.jpg" alt="Piscina con vista al mar en la villa arriba de Las Terrenas" width="1202" height="1600" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <figure>
+          <picture>
+            <source type="image/webp" srcset="/img/villa-terrace-900.webp 676w, /img/villa-terrace-1600.webp 1202w" sizes="(min-width:700px) 220px, 45vw">
+            <img class="villa-terrace" src="/img/villa-terrace-1600.jpg" alt="Terraza de palma con vista a la selva y al mar" width="1202" height="1600" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <figure class="villa-clip">
+          <img class="villa-poster" src="/img/villa-studio-poster.jpg" alt="Estudio de yoga al aire libre en la villa" width="540" height="960" loading="lazy" decoding="async">
+          <video autoplay muted loop playsinline preload="metadata" poster="/img/villa-studio-poster.jpg" aria-label="Estudio de yoga al aire libre en la villa">
+            <source src="/video/villa-studio.webm" type="video/webm">
+            <source src="/video/villa-studio.mp4" type="video/mp4">
+          </video>
+        </figure>
+      </div>
+    </section>
     <p class="retreat-note"><strong>No incluido:</strong> Vuelos. Se recomienda contratar un seguro de viaje.</p>
     <p>La mayoría de los huéspedes llega sola, y toda persona adulta es bienvenida. Todo es opcional, sin presión por seguir el ritmo.</p>
   </div>
@@ -172,5 +196,6 @@
 <script src="/js/v3.js?v=20261225d" defer></script>
 <script src="/js/ga-events.js?v=20261226a" defer></script>
 <script src="/js/external-links.js" defer></script>
+<script src="/js/villa-clip.js" defer></script>
 </body>
 </html>
