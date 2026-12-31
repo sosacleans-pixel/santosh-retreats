@@ -1,7 +1,7 @@
 /* Santosh: about-section photo board. One full photo at a time, no tiles or strips.
    Photos change with a smooth crossfade (about 1.2s) while each photo drifts in a
    slow, subtle zoom (1.00 to 1.06, slight pan). Only the two 2027 retreats:
-   Cabarete, then Zion and Bryce. The credit line always matches the photo that is visible.
+   the Dominican Republic coast, then Zion and Bryce. The credit line always matches the photo that is visible.
    Pauses when off-screen or when the tab is hidden. prefers-reduced-motion gets a
    plain fade with no zoom. Mobile loads smaller images. */
 (function () {
@@ -17,13 +17,13 @@
   var slides = [
     {
       key: 'dr',
-      wide: '/img/cabarete-palms-1600.webp',
-      narrow: '/img/cabarete-palms-900.webp',
-      fallback: '/img/cabarete-palms-1600.jpg',
+      wide: '/img/dr-coast-palms-1600.webp',
+      narrow: '/img/dr-coast-palms-900.webp',
+      fallback: '/img/dr-coast-palms-1600.jpg',
       position: '40% 60%',
       alt: es
-        ? 'Dos palmeras se inclinan sobre la arena dorada y el agua turquesa del Caribe en un día soleado en Cabarete, en la costa norte de la República Dominicana.'
-        : "Two palm trees lean over golden sand and turquoise Caribbean water on a sunny day at Cabarete, on the Dominican Republic's north coast.",
+        ? 'Dos palmeras se inclinan sobre la arena dorada y el agua turquesa del Caribe en un día soleado en la costa de la República Dominicana.'
+        : "Two palm trees lean over golden sand and turquoise Caribbean water on a sunny day on the Dominican Republic coast.",
       place: es ? 'República Dominicana' : 'Dominican Republic',
       credit: (es ? 'Foto: ' : 'Photo: ') + '<a href="https://www.pexels.com/photo/palm-trees-at-the-beach-12510121/" target="_blank" rel="noopener noreferrer">Joshua Carter</a> / Pexels'
     },
