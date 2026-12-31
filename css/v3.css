@@ -321,6 +321,8 @@ cite{display:block;margin-top:.6rem;font-family:var(--sans);font-style:normal;fo
 .dc-credit a{color:inherit}
 .dc-photo img.pos-arch{object-position:22% 50%}
 .dc-photo img.pos-falls{object-position:100% 30%}
+.dc-photo img.pos-lt-return{object-position:50% 48%}
+.dc-photo img.pos-lt-adventure{object-position:50% 60%}
 
 /* v3.3: Dominican Republic coast photo behind "Move. Breathe. Reset." */
 .sa-photo,.sa-photo img{position:absolute;inset:0;width:100%;height:100%}
@@ -722,6 +724,10 @@ body:has(.hero) #about,body:has(.hero) #who,body:has(.hero) #included,body:has(.
 .js .retreat-countdown-live{display:contents}
 .retreat-hero-img{margin:0 0 2rem;border-radius:var(--r);overflow:hidden;border:1px solid rgba(29,29,23,.08)}
 .retreat-hero-img img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.retreat-hero-img img.pos-lt-return,
+.retreat-hero-img img.pos-lt-adventure{height:auto}
+.retreat-hero-img img.pos-lt-return{object-position:50% 48%}
+.retreat-hero-img img.pos-lt-adventure{object-position:50% 62%}
 .retreat-credit{font-size:.78rem;margin:.5rem 1rem 1rem;color:var(--muted)}
 .retreat-prose h2{font-size:1.6rem;margin:2rem 0 .75rem}
 .retreat-prose p{color:var(--muted);font-size:1.05rem}
