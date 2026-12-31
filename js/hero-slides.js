@@ -1,5 +1,5 @@
-/* Santosh: manual hero slideshow, two of each retreat in a row (Cabarete surfer, Salim Heyaime sunset,
-   Zion Watchman, Bryce Inspiration Point, Cabarete palms, Cabarete kitesurf, Zion Virgin River,
+/* Santosh: manual hero slideshow, two of each retreat in a row (Dominican Republic beach with a surfer, Salim Heyaime sunset,
+   Zion Watchman, Bryce Inspiration Point, Dominican Republic palms, Dominican Republic kitesurf, Zion Virgin River,
    Bryce hoodoos on the Peek-A-Boo trail).
    Auto-advances every 7 seconds (no crossfade). Autoplay pauses on hover or focus,
    while the tab is hidden, and never runs with prefers-reduced-motion: reduce.
@@ -15,15 +15,15 @@
   var slides = [base].concat(alts);
   var es = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
   var labels = es
-    ? ['Playa de Cabarete con un surfista', 'Playa al atardecer', 'The Watchman, Zion', 'Bryce Canyon desde Inspiration Point', 'Palmeras de Cabarete', 'Kitesurf en Cabarete', 'Río Virgin, Zion', 'Hoodoos de Bryce Canyon en el sendero Peek-A-Boo']
-    : ['Cabarete beach with a surfer', 'Sunset beach', 'The Watchman, Zion', 'Bryce Canyon from Inspiration Point', 'Cabarete palms', 'Cabarete kitesurf', 'Virgin River, Zion', 'Bryce Canyon hoodoos on the Peek-A-Boo trail'];
+    ? ['Playa de la República Dominicana con un surfista', 'Playa al atardecer', 'The Watchman, Zion', 'Bryce Canyon desde Inspiration Point', 'Palmeras en la República Dominicana', 'Kitesurf en la República Dominicana', 'Río Virgin, Zion', 'Hoodoos de Bryce Canyon en el sendero Peek-A-Boo']
+    : ['Dominican Republic beach with a surfer', 'Sunset beach', 'The Watchman, Zion', 'Bryce Canyon from Inspiration Point', 'Dominican Republic palms', 'Dominican Republic kitesurf', 'Virgin River, Zion', 'Bryce Canyon hoodoos on the Peek-A-Boo trail'];
   var credits = [
-    'Photo: <a href="https://commons.wikimedia.org/wiki/File:Cabarete,_Dominican_Republic_(8644953576).jpg" target="_blank" rel="noopener noreferrer">Alex Proimos</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer license">CC BY 2.0</a>',
+    'Photo: <a href="https://commons.wikimedia.org/?curid=25648323" target="_blank" rel="noopener noreferrer">Alex Proimos</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer license">CC BY 2.0</a>',
     'Photo: Salim Heyaime',
     'Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Watchman,_Zion_National_Park_-_Flickr_-_Joe_Parks.jpg" target="_blank" rel="noopener noreferrer">Joe Parks</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer license">CC BY 2.0</a>',
     'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bryce_Canyon_View_of_the_Hoodoos_from_Inspiration.jpg" target="_blank" rel="noopener noreferrer">Pierre Andr\u00e9 Leclercq</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer license">CC BY-SA 4.0</a>',
     'Photo: <a href="https://www.pexels.com/photo/palm-trees-at-the-beach-12510121/" target="_blank" rel="noopener noreferrer">Joshua Carter</a> / Pexels',
-    'Photo: <a href="https://commons.wikimedia.org/wiki/File:Cabarete.jpg" target="_blank" rel="noopener noreferrer">Reimar Hoven</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer license">CC BY-SA 3.0</a>',
+    'Photo: <a href="https://commons.wikimedia.org/?curid=6187372" target="_blank" rel="noopener noreferrer">Reimar Hoven</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer license">CC BY-SA 3.0</a>',
     'Photo: <a href="https://commons.wikimedia.org/wiki/File:A_view_of_the_Virgin_River_from_Zion.jpg" target="_blank" rel="noopener noreferrer">Chad Woodward</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer license">CC BY-SA 4.0</a>',
     'Photo: <a href="https://commons.wikimedia.org/wiki/File:Hoodoos_in_Bryce_Canyon.jpg" target="_blank" rel="noopener noreferrer">Paxson Woelber</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer license">CC BY-SA 3.0</a>'
   ];
