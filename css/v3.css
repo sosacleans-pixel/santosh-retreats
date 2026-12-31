@@ -680,6 +680,7 @@ body:has(.hero) .nav.scrolled{padding-top:.7rem}
   .nav .btn-ink::after{content:"Inquire";position:absolute;inset:-1px;border-radius:inherit;background:var(--ink);color:var(--cream);
     display:flex;align-items:center;justify-content:center;clip-path:inset(0 100% 0 0);transition:clip-path 0s;z-index:1;pointer-events:none}
   .nav.scrolled .btn-ink::after{clip-path:inset(0);transition:clip-path 0s}
+  html[lang^="es"] .nav .btn-ink::after{content:"Consultar"}
   /* keep the real button in its cream look; the copy above carries the scrolled look */
   .nav.scrolled .btn-ink{background:var(--cream);color:var(--ink)}
   /* same olive hover fill as before, drawn on the copy (the button's own hover fill sits underneath it) */
