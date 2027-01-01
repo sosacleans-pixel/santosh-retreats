@@ -134,7 +134,7 @@ a.hero-scroll:focus-visible{outline:2px solid var(--sun);outline-offset:4px}
 .who{padding:clamp(5rem,10vw,8rem) 0;background:var(--paper)}
 .tiles{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
 @media (min-width:640px){.tiles{grid-template-columns:1fr 1fr}}
-@media (min-width:1000px){.tiles{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1100px){#who .tiles{grid-template-columns:repeat(4,1fr)}}
 .tile{padding:1.8rem;border-radius:var(--r);min-height:200px;display:flex;flex-direction:column;justify-content:flex-end}
 .tile h3{font-size:1.7rem}
 .tile p{margin:0}
@@ -540,8 +540,8 @@ img.avatar{object-fit:cover;padding:0}
 
 /* v3.12 preview: tighter About to Who it's for and Who it's for to Included seams (same rhythm as the Included to Our retreats seam) */
 #about{padding-bottom:clamp(1.75rem,3vw,2.75rem)}
-#who{padding-top:clamp(1.75rem,3vw,2.75rem);padding-bottom:clamp(1.75rem,3vw,2.75rem)}
-#included{padding-top:clamp(1.75rem,3vw,2.75rem)}
+#who{padding-top:clamp(1.75rem,3vw,2.75rem);padding-bottom:clamp(3.1rem,5.4vw,4.9rem)}
+#included{padding-top:clamp(3.1rem,5.4vw,4.9rem)}
 
 /* v3.12 preview: balance the Included section on desktop while the inclusions list is hidden, using the same two-column heading row as Our retreats (heading left, text and button right) */
 @media (min-width:980px){
