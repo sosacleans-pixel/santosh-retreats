@@ -565,14 +565,21 @@ img.avatar{object-fit:cover;padding:0}
 
 /* Custom retreats section (preview 2026-12-21): dedicated section below the two 2027 retreat cards, reusing the Who-it-is-for tiles */
 .custom{padding:clamp(3.2rem,6.5vw,5.2rem) 0;background:var(--paper)}
-.custom .sec-head{margin-bottom:0;max-width:none;margin-left:auto;margin-right:auto;text-align:center}
-.custom .sec-head p:not(.kicker){max-width:62ch;margin-left:auto;margin-right:auto}
+.custom .sec-head{margin-bottom:0;max-width:none}
+.custom-grid{display:grid;gap:1.5rem;align-items:center}
+.custom-photo{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid rgba(29,29,23,.08);background:var(--clay)}
+.custom-photo picture,.custom-photo img{display:block;width:100%}
+.custom-photo img{height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 46%}
+@media (min-width:860px){
+  .custom-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,4vw,3.5rem)}
+  .custom-copy{order:1}
+  .custom-photo{order:2}
+}
 .custom-tiles{grid-template-columns:1fr}
 @media (min-width:640px){.custom-tiles{grid-template-columns:1fr}}
 @media (min-width:860px){.custom-tiles{grid-template-columns:repeat(3,1fr)}}
 .custom-tiles .tile{min-height:0}
 .custom-cta{margin-top:1.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.4rem}
-.custom .custom-cta{justify-content:center}
 .custom-mail{margin:0;font-size:.95rem;color:var(--muted)}
 .custom-mail a{color:var(--ink);font-weight:600}
 #custom-retreats{scroll-margin-top:7rem}
