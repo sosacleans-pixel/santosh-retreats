@@ -139,7 +139,7 @@ a.hero-scroll:focus-visible{outline:2px solid var(--sun);outline-offset:4px}
 .tile h3{font-size:1.7rem}
 .tile p{margin:0}
 /* included */
-.incl{padding:clamp(5rem,10vw,8rem) 0}
+.incl{padding:clamp(5rem,10vw,8rem) 0;background:var(--paper)}
 .incl-grid{display:grid;gap:3rem}
 @media (min-width:980px){.incl-grid{grid-template-columns:1fr 1.25fr;gap:5rem}}
 .incl-list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
@@ -512,9 +512,8 @@ img.avatar{object-fit:cover;padding:0}
 .subpage .faq h1{font-size:clamp(2.3rem,5.2vw,4.4rem)}
 .nav a[aria-current=page]:not(.btn){text-decoration:underline;text-underline-offset:5px}
 
-/* v3.10 preview: tighter seam between What's included and Our retreats (both cream), and wider retreat cards on large screens */
-#included{padding-bottom:clamp(1.5rem,2.8vw,2.5rem)}
-#retreats .dest-pin{padding-top:clamp(1.5rem,2.8vw,2.5rem)}
+/* Wider retreat cards on large screens */
+#retreats .dest-pin{padding-top:clamp(3.2rem,5.6vw,4.8rem);padding-bottom:clamp(2.6rem,4.6vw,3.8rem)}
 /* Keep the Retreats anchor landing with the heading below the fixed header when the top padding is smaller. */
 #retreats{scroll-margin-top:6.5rem}
 @media (min-width:1280px){#retreats .dest-pin.wrap{max-width:1520px;padding-left:clamp(2rem,3vw,3rem);padding-right:clamp(2rem,3vw,3rem)}}
@@ -539,10 +538,10 @@ img.avatar{object-fit:cover;padding:0}
   .hero-tag{font-size:clamp(1.28rem,5.6vw,1.5rem)}
 }
 
-/* v3.12 preview: tighter About to Who it's for and Who it's for to Included seams (same rhythm as the Included to Our retreats seam) */
+/* About to Who it's for stays tight; Who it's for now leads into Our retreats */
 #about{padding-bottom:clamp(1.75rem,3vw,2.75rem)}
-#who{padding-top:clamp(1.75rem,3vw,2.75rem);padding-bottom:clamp(3.1rem,5.4vw,4.9rem)}
-#included{padding-top:clamp(3.1rem,5.4vw,4.9rem)}
+#who{padding-top:clamp(1.75rem,3vw,2.75rem);padding-bottom:clamp(3.2rem,5.6vw,5rem)}
+#included{padding-top:clamp(3.4rem,6vw,5.2rem);padding-bottom:clamp(3.4rem,6vw,5.2rem)}
 
 /* v3.12 preview: balance the Included section on desktop while the inclusions list is hidden, using the same two-column heading row as Our retreats (heading left, text and button right) */
 @media (min-width:980px){
@@ -565,7 +564,7 @@ img.avatar{object-fit:cover;padding:0}
 }
 
 /* Custom retreats section (preview 2026-12-21): dedicated section below the two 2027 retreat cards, reusing the Who-it-is-for tiles */
-.custom{padding:clamp(3.2rem,6.5vw,5.2rem) 0;background:var(--paper)}
+.custom{padding:clamp(3.2rem,6.5vw,5.2rem) 0;background:var(--cream)}
 .custom .sec-head{margin-bottom:0;max-width:none}
 .custom-grid{display:grid;gap:1.5rem;align-items:center}
 .custom-photo{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid rgba(29,29,23,.08);background:var(--clay)}
@@ -807,13 +806,39 @@ body:has(.hero) .nav a.brand .brand-logo{height:72px;max-width:min(250px,62vw)}
   body:has(.hero) .nav a.brand .brand-logo{height:46px;max-width:min(168px,56vw)}
 }
 
-/* What's included: keep the numbered items in scale with the left column */
-#included .incl-list li{align-items:flex-start;gap:1rem}
-#included .incl-list h3{font-size:1.5rem;line-height:1.15;margin:0 0 .28rem}
-#included .incl-list p{font-size:1.05rem;line-height:1.45}
-#included .incl-list .ic{width:42px;height:42px;margin-top:calc((1.5rem * 1.15 - 42px) / 2)}
-@media (min-width:980px){
-  #included .incl-grid{align-items:center}
-  #included .sec-head h2{font-size:clamp(2.45rem,3.5vw,3.35rem)}
-  #included .incl-list li{padding:1.15rem 0}
+/* What's included: split editorial header, four inclusion cards, note and inquire action */
+#included .incl-head{display:grid;gap:1rem 2.5rem;margin:0 0 clamp(1.8rem,3.4vw,2.6rem)}
+#included .incl-head-copy .kicker{margin-bottom:.85rem}
+#included h2{font-size:clamp(2.05rem,4.6vw,3.15rem);margin:0;max-width:14ch}
+#included .incl-intro{margin:0;color:var(--muted);font-size:1.08rem;line-height:1.5;max-width:36ch}
+#included .incl-cards{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+#included .incl-card{background:var(--cream);border:1px solid rgba(29,29,23,.08);border-top:3px solid var(--sea);border-radius:var(--r);padding:1.4rem 1.3rem 1.45rem;box-shadow:0 10px 28px rgba(29,29,23,.045);min-height:100%}
+#included .incl-card-sun{border-top-color:var(--sun)}
+#included .incl-card-olive{border-top-color:var(--olive)}
+#included .incl-card-terra{border-top-color:var(--terra)}
+#included .incl-card-meta{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1.15rem}
+#included .incl-icon{width:28px;height:28px;color:var(--ink);flex:none}
+#included .incl-num{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--muted)}
+#included .incl-card h3{font-size:1.28rem;line-height:1.15;margin:0 0 .4rem}
+#included .incl-card p{margin:0;color:var(--muted);font-size:1rem;line-height:1.45}
+#included .incl-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 1.5rem;margin-top:clamp(1.5rem,3vw,2.2rem)}
+#included .incl-note{margin:0;font-size:.875rem;line-height:1.45;color:var(--muted);max-width:42rem}
+@media (min-width:700px){
+  #included .incl-cards{grid-template-columns:1fr 1fr}
+}
+@media (min-width:860px){
+  #included .incl-head{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:end}
+  #included .incl-intro{justify-self:end;padding-bottom:.12em}
+}
+@media (min-width:1100px){
+  #included .incl-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem}
+  #included .incl-card{padding:1.55rem 1.35rem 1.6rem}
+  #included .incl-card h3{font-size:1.32rem}
+}
+@media (hover:hover) and (pointer:fine){
+  #included .incl-card{transition:transform .35s ease,box-shadow .35s ease}
+  #included .incl-card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(29,29,23,.09)}
+}
+@media (max-width:699px){
+  #included .incl-foot{align-items:flex-start;flex-direction:column}
 }
