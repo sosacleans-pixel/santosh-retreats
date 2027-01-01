@@ -15,15 +15,15 @@
   var slides = [base].concat(alts);
   var es = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
   var labels = es
-    ? ['Playa de la República Dominicana con un surfista', 'Playa al atardecer', 'The Watchman, Zion', 'Bryce Canyon desde Inspiration Point', 'Palmeras en la República Dominicana', 'Kitesurf en la República Dominicana', 'Río Virgin, Zion', 'Hoodoos de Bryce Canyon en el sendero Peek-A-Boo']
-    : ['Dominican Republic beach with a surfer', 'Sunset beach', 'The Watchman, Zion', 'Bryce Canyon from Inspiration Point', 'Dominican Republic palms', 'Dominican Republic kitesurf', 'Virgin River, Zion', 'Bryce Canyon hoodoos on the Peek-A-Boo trail'];
+    ? ['Playa Bonita, Las Terrenas', 'Playa al atardecer', 'The Watchman, Zion', 'Bryce Canyon desde Inspiration Point', 'Los Haitises, Samaná', 'Salto El Limón, Samaná', 'Río Virgin, Zion', 'Hoodoos de Bryce Canyon en el sendero Peek-A-Boo']
+    : ['Playa Bonita, Las Terrenas', 'Sunset beach', 'The Watchman, Zion', 'Bryce Canyon from Inspiration Point', 'Los Haitises, Samaná', 'El Limón waterfall, Samaná', 'Virgin River, Zion', 'Bryce Canyon hoodoos on the Peek-A-Boo trail'];
   var credits = [
-    'Photo: <a href="https://commons.wikimedia.org/?curid=25648323" target="_blank" rel="noopener noreferrer">Alex Proimos</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer license">CC BY 2.0</a>',
+    'Photo: <a href="https://commons.wikimedia.org/wiki/File:DOM_Las_Terrenas,_Playa_Bonita_0025.jpg" target="_blank" rel="noopener noreferrer">-wuppertaler</a> / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer license">CC BY 4.0</a>',
     'Photo: Salim Heyaime',
     'Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Watchman,_Zion_National_Park_-_Flickr_-_Joe_Parks.jpg" target="_blank" rel="noopener noreferrer">Joe Parks</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer license">CC BY 2.0</a>',
     'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bryce_Canyon_View_of_the_Hoodoos_from_Inspiration.jpg" target="_blank" rel="noopener noreferrer">Pierre Andr\u00e9 Leclercq</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer license">CC BY-SA 4.0</a>',
-    'Photo: <a href="https://www.pexels.com/photo/palm-trees-at-the-beach-12510121/" target="_blank" rel="noopener noreferrer">Joshua Carter</a> / Pexels',
-    'Photo: <a href="https://commons.wikimedia.org/?curid=6187372" target="_blank" rel="noopener noreferrer">Reimar Hoven</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer license">CC BY-SA 3.0</a>',
+    'Photo: <a href="https://commons.wikimedia.org/wiki/File:Los_Haitises_Park.jpeg" target="_blank" rel="noopener noreferrer">Anton Bielousov</a> / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer license">CC BY-SA 3.0</a>',
+    'Photo: <a href="https://commons.wikimedia.org/wiki/File:DOM_Santa_B%C3%A1rbara_de_Saman%C3%A1,_El_Lim%C3%B3n,_Monumento_Natural_Salto_El_Lim%C3%B3n_0035.jpg" target="_blank" rel="noopener noreferrer">-wuppertaler</a> / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer license">CC BY 4.0</a>',
     'Photo: <a href="https://commons.wikimedia.org/wiki/File:A_view_of_the_Virgin_River_from_Zion.jpg" target="_blank" rel="noopener noreferrer">Chad Woodward</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer license">CC BY-SA 4.0</a>',
     'Photo: <a href="https://commons.wikimedia.org/wiki/File:Hoodoos_in_Bryce_Canyon.jpg" target="_blank" rel="noopener noreferrer">Paxson Woelber</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer license">CC BY-SA 3.0</a>'
   ];
