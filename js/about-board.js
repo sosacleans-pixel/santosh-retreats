@@ -17,15 +17,15 @@
   var slides = [
     {
       key: 'dr',
-      wide: '/img/dr-coast-palms-1600.webp',
-      narrow: '/img/dr-coast-palms-900.webp',
-      fallback: '/img/dr-coast-palms-1600.jpg',
-      position: '40% 60%',
+      wide: '/img/las-ballenas-1600.webp',
+      narrow: '/img/las-ballenas-900.webp',
+      fallback: '/img/las-ballenas-1600.jpg',
+      position: '62% 55%',
       alt: es
-        ? 'Dos palmeras se inclinan sobre la arena dorada y el agua turquesa del Caribe en un día soleado en la costa de la República Dominicana.'
-        : "Two palm trees lean over golden sand and turquoise Caribbean water on a sunny day on the Dominican Republic coast.",
-      place: es ? 'República Dominicana' : 'Dominican Republic',
-      credit: (es ? 'Foto: ' : 'Photo: ') + '<a href="https://www.pexels.com/photo/palm-trees-at-the-beach-12510121/" target="_blank" rel="noopener noreferrer">Joshua Carter</a> / Pexels'
+        ? 'Palmeras se inclinan sobre la arena y el agua azul en Playa Las Ballenas, Las Terrenas, Samaná.'
+        : 'Palm trees lean over the sand and blue water at Playa Las Ballenas in Las Terrenas, Samaná.',
+      place: 'Playa Las Ballenas',
+      credit: (es ? 'Foto: ' : 'Photo: ') + '<a href="https://commons.wikimedia.org/wiki/File:DOM_Las_Terrenas,_Playa_Las_Ballenas_0059.jpg" target="_blank" rel="noopener noreferrer">-wuppertaler</a> / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer license">CC BY 4.0</a>'
     },
     {
       key: 'zion',
