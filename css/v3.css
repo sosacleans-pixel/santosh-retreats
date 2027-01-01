@@ -151,7 +151,7 @@ a.hero-scroll:focus-visible{outline:2px solid var(--sun);outline-offset:4px}
 .incl-list li.incl-not{padding:.6rem 0 .65rem}
 .incl-not h3{font-size:.8125rem;margin:0 0 .1rem;font-weight:600;color:rgba(20,20,18,.72)}
 .incl-not p{font-size:.78125rem;line-height:1.4;color:var(--muted)}
-.incl .sec-head .incl-note{margin:.7rem 0 0;font-size:.82rem;line-height:1.4;color:var(--muted)}
+.incl .sec-head .incl-note{margin:.7rem 0 0;font-size:.875rem;line-height:1.45;color:var(--muted)}
 /* journey */
 .journey{position:relative;background:var(--sea);color:var(--paper)}
 .journey-pin{position:relative;height:100vh;height:100svh;overflow:hidden}
@@ -805,4 +805,15 @@ body:has(.hero) .nav a.brand .brand-logo{height:72px;max-width:min(250px,62vw)}
 @media (max-width:480px){
   .brand-logo{height:42px;max-width:min(160px,54vw)}
   body:has(.hero) .nav a.brand .brand-logo{height:46px;max-width:min(168px,56vw)}
+}
+
+/* What's included: keep the numbered items in scale with the left column */
+#included .incl-list li{align-items:flex-start;gap:1rem}
+#included .incl-list h3{font-size:1.5rem;line-height:1.15;margin:0 0 .28rem}
+#included .incl-list p{font-size:1.05rem;line-height:1.45}
+#included .incl-list .ic{width:42px;height:42px;margin-top:calc((1.5rem * 1.15 - 42px) / 2)}
+@media (min-width:980px){
+  #included .incl-grid{align-items:center}
+  #included .sec-head h2{font-size:clamp(2.45rem,3.5vw,3.35rem)}
+  #included .incl-list li{padding:1.15rem 0}
 }
